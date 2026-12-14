@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\Permit;
-use App\Models\RentalRequest;
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
+use Modules\Billing\Models\Permit;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Concerns\MenyiapkanPasar;
 use Tests\TestCase;

@@ -1,0 +1,30 @@
+{
+    "name": "simpasar/rental",
+    "description": "SIMPASAR rental feature.",
+    "authors": [
+        {
+            "name": "SIMPASAR contributors",
+            "email": ""
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Rental\\": "app/",
+            "Modules\\Rental\\Database\\Factories\\": "database/factories/",
+            "Modules\\Rental\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Rental\\Tests\\": "tests/"
+        }
+    }
+}

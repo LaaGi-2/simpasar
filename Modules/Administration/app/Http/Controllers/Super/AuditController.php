@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\Administration\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\AuditLog;
+use Modules\Core\Models\AuditLog;
 
 class AuditController extends Controller
 {
     public function index()
     {
-        return $this->responsView('super.audit', ['logs' => AuditLog::with('user')->latest('id')->paginate(40)]);
+        return $this->responsView('administration::super.audit', ['logs' => AuditLog::with('user')->latest('id')->paginate(40)]);
     }
 }

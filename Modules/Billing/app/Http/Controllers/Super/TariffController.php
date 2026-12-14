@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\Billing\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\RetributionTariff;
-use App\Services\AuditLogger;
+use Modules\Billing\Models\RetributionTariff;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 
 class TariffController extends Controller
 {
     public function index()
     {
-        return $this->responsView('super.tarif', ['tarif' => RetributionTariff::orderBy('kelas_pasar')->orderBy('jenis_fasilitas')->orderByDesc('berlaku_dari')->get()]);
+        return $this->responsView('billing::super.tarif', ['tarif' => RetributionTariff::orderBy('kelas_pasar')->orderBy('jenis_fasilitas')->orderByDesc('berlaku_dari')->get()]);
     }
 
     /** Tarif baru menutup tarif lama (berlaku_sampai = sehari sebelum). SKRD lama tidak terpengaruh (snapshot). */

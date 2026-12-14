@@ -1,0 +1,30 @@
+{
+    "name": "simpasar/accountdeletion",
+    "description": "SIMPASAR account deletion feature.",
+    "authors": [
+        {
+            "name": "SIMPASAR contributors",
+            "email": ""
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\AccountDeletion\\": "app/",
+            "Modules\\AccountDeletion\\Database\\Factories\\": "database/factories/",
+            "Modules\\AccountDeletion\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\AccountDeletion\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace Modules\Auth\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Mail\ResetSandiMail;
-use App\Models\User;
-use App\Services\AuditLogger;
+use Modules\Auth\Models\User;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +21,7 @@ class PasswordResetController extends Controller
 {
     public function showRequest()
     {
-        return view('auth.lupa');
+        return view('auth::auth.lupa');
     }
 
     public function sendLink(Request $r)
@@ -56,7 +56,7 @@ class PasswordResetController extends Controller
 
     public function showReset(Request $r, string $token)
     {
-        return view('auth.reset', ['token' => $token, 'email' => (string) $r->query('email', '')]);
+        return view('auth::auth.reset', ['token' => $token, 'email' => (string) $r->query('email', '')]);
     }
 
     public function reset(Request $r)

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace Modules\Billing\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,7 +11,18 @@ class SignatureController extends Controller
 {
     public function edit()
     {
-        return $this->responsView('admin.tanda-tangan', []);
+        $path = request()->user()->path_tanda_tangan;
+        $hasSignature = $path !== null && Storage::disk('local')->exists($path);
+
+        return $this->responsView('billing::admin.tanda-tangan', ['hasSignature' => $hasSignature]);
+    }
+
+    public function preview(Request $request)
+    {
+        $path = $request->user()->path_tanda_tangan;
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response($path, null, ['Cache-Control' => 'private, no-store']);
     }
 
     /** Tanda tangan disimpan di disk PRIVATE. SKRD lama memakai salinan snapshot sendiri. */

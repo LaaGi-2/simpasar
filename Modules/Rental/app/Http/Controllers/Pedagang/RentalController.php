@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\Pedagang;
+namespace Modules\Rental\Http\Controllers\Pedagang;
 
 use App\Http\Controllers\Controller;
-use App\Models\Market;
-use App\Models\MarketSlot;
-use App\Models\RentalRequest;
-use App\Services\RentalService;
+use Modules\Market\Models\Market;
+use Modules\Market\Models\MarketSlot;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Rental\Services\RentalService;
 use Illuminate\Http\Request;
 
 class RentalController extends Controller
@@ -22,7 +22,7 @@ class RentalController extends Controller
             ->when($r->jenis, fn ($q) => $q->where('jenis_fasilitas', $r->jenis))
             ->orderBy('id_zona')->orderBy('kode_slot')->paginate(20)->withQueryString();
 
-        return $this->responsView('pedagang.lapak', ['slots' => $slots, 'pasar' => Market::where('status', 'aktif')->get()]);
+        return $this->responsView('rental::pedagang.lapak', ['slots' => $slots, 'pasar' => Market::where('status', 'aktif')->get()]);
     }
 
     public function index()
@@ -39,7 +39,7 @@ class RentalController extends Controller
             }
         }
 
-        return $this->responsView('pedagang.pengajuan', [
+        return $this->responsView('rental::pedagang.pengajuan', [
             'reqs' => RentalRequest::with('slot.zone.market', 'skrd.permit', 'skrd.payments')
                 ->where('id_pengguna', auth()->id())
                 ->latest('id')
@@ -59,7 +59,7 @@ class RentalController extends Controller
             }
 
             return redirect()->route('skrd.show', $skrd)->with('ok', 'Lapak berhasil dipilih. SKRD telah diterbitkan.');
-        } catch (\App\Services\DomainException $e) {
+        } catch (\Modules\Core\Exceptions\DomainException $e) {
             return $this->responsGagal($e->getMessage());
         }
     }
@@ -79,6 +79,6 @@ class RentalController extends Controller
         $m = auth()->user()->merchant;
         $izin = $m ? $m->permits()->with('slot.zone.market')->latest('id')->get() : collect();
 
-        return $this->responsView('pedagang.izin', ['izin' => $izin]);
+        return $this->responsView('rental::pedagang.izin', ['izin' => $izin]);
     }
 }

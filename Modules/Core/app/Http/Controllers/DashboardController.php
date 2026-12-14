@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Core\Http\Controllers;
 
-use App\Models\LedgerEntry;
-use App\Models\Market;
-use App\Models\MarketSlot;
-use App\Models\Merchant;
-use App\Models\RentalRequest;
-use App\Models\SkrdDocument;
-use App\Models\UserDeletionRequest;
+use App\Http\Controllers\Controller;
+use Modules\Billing\Models\LedgerEntry;
+use Modules\Market\Models\Market;
+use Modules\Market\Models\MarketSlot;
+use Modules\Merchant\Models\Merchant;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Billing\Models\SkrdDocument;
+use Modules\AccountDeletion\Models\UserDeletionRequest;
 
 class DashboardController extends Controller
 {
@@ -38,6 +39,6 @@ class DashboardController extends Controller
             ];
         }
 
-        return $this->responsView('dashboard', $data);
+        return $this->responsView('core::dashboard', $data);
     }
 }

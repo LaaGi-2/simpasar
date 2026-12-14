@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace Modules\Market\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\MarketSlot;
-use App\Models\MarketZone;
-use App\Services\AuditLogger;
+use Modules\Market\Models\MarketSlot;
+use Modules\Market\Models\MarketZone;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -15,7 +15,7 @@ class SlotController extends Controller
     {
         $zones = MarketZone::with(['slots' => fn ($q) => $q->orderBy('kode_slot')])->where('id_pasar', $this->idPasarAdmin())->get();
 
-        return $this->responsView('admin.slot', ['zones' => $zones]);
+        return $this->responsView('market::admin.slot', ['zones' => $zones]);
     }
 
     public function storeZone(Request $r)

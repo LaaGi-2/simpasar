@@ -1,6 +1,12 @@
 {
     "Core": true,
     "Merchant": true,
-    "MarketAdmin": true,
-    "SuperAdmin": true
+    "Billing": true,
+    "Auth": true,
+    "Market": true,
+    "Rental": true,
+    "FacilityReports": true,
+    "Profile": true,
+    "AccountDeletion": true,
+    "Administration": true
 }

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\RetributionTariff;
+use Modules\Billing\Models\RetributionTariff;
 use Illuminate\Database\Seeder;
 
 /** CONTOH tarif (bukan angka resmi). Ganti sesuai Perda setempat lewat menu Super Admin > Tarif. */

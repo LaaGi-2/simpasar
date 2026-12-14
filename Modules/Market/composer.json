@@ -1,0 +1,30 @@
+{
+    "name": "simpasar/market",
+    "description": "SIMPASAR market management feature.",
+    "authors": [
+        {
+            "name": "SIMPASAR contributors",
+            "email": ""
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Market\\": "app/",
+            "Modules\\Market\\Database\\Factories\\": "database/factories/",
+            "Modules\\Market\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Market\\Tests\\": "tests/"
+        }
+    }
+}

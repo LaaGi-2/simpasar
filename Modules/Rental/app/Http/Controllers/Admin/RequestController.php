@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace Modules\Rental\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\RentalRequest;
-use App\Services\RentalService;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Rental\Services\RentalService;
 use Illuminate\Http\Request;
 
 class RequestController extends Controller
@@ -22,7 +22,7 @@ class RequestController extends Controller
             ->when($status !== 'semua', fn ($q) => $q->where('status', $status))
             ->latest('id')->paginate(20)->withQueryString();
 
-        return $this->responsView('admin.pengajuan', ['list' => $list, 'status' => $status]);
+        return $this->responsView('rental::admin.pengajuan', ['list' => $list, 'status' => $status]);
     }
 
     public function setujui(Request $r, RentalRequest $rentalRequest)

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Pedagang;
+namespace Modules\FacilityReports\Http\Controllers\Pedagang;
 
 use App\Http\Controllers\Controller;
-use App\Models\FacilityReport;
-use App\Services\AuditLogger;
+use Modules\FacilityReports\Models\FacilityReport;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +17,7 @@ class LaporanController extends Controller
         $laporan = $m ? $m->facilityReports()->with('slot', 'photos')->latest('id')->get() : collect();
         $izin = $m?->activePermit()->with('slot')->first();
 
-        return $this->responsView('pedagang.laporan', ['laporan' => $laporan, 'izin' => $izin]);
+        return $this->responsView('facilityreports::pedagang.laporan', ['laporan' => $laporan, 'izin' => $izin]);
     }
 
     public function store(Request $r)

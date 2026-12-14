@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Billing\Http\Controllers;
 
-use App\Models\Permit;
-use App\Services\PdfService;
+use App\Http\Controllers\Controller;
+use Modules\Billing\Models\Permit;
+use Modules\Billing\Services\PdfService;
 
 class PermitController extends Controller
 {
@@ -18,7 +19,7 @@ class PermitController extends Controller
             || $u->merchant?->id === $permit->id_pedagang;
         abort_unless($ok, 403);
 
-        $isi = $pdf->dariView('pdf.sipt', ['permit' => $permit, 'skrd' => $skrd, 'ttd' => $skrd->tandaTanganDataUri()]);
+        $isi = $pdf->dariView('billing::pdf.sipt', ['permit' => $permit, 'skrd' => $skrd, 'ttd' => $skrd->tandaTanganDataUri()]);
 
         return $pdf->respons($isi, $permit->nomor_izin);
     }

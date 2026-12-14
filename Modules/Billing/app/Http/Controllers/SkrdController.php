@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Billing\Http\Controllers;
 
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
-use App\Services\PaymentService;
-use App\Services\PdfService;
+use App\Http\Controllers\Controller;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
+use Modules\Billing\Services\PaymentService;
+use Modules\Billing\Services\PdfService;
 use Illuminate\Http\Request;
 
 class SkrdController extends Controller
@@ -48,7 +49,7 @@ class SkrdController extends Controller
             $snapToken = $midtrans['token'];
         }
 
-        return $this->responsView('skrd.show', [
+        return $this->responsView('billing::skrd.show', [
             'skrd' => $skrd,
             'payment' => $payment,
             'redirectUrl' => $redirectUrl,
@@ -82,7 +83,7 @@ class SkrdController extends Controller
     {
         $this->otorisasi($skrd);
         $skrd->load('merchant', 'market', 'signer', 'permit');
-        $isi = $pdf->dariView('pdf.skrd', ['skrd' => $skrd, 'ttd' => $skrd->tandaTanganDataUri()]);
+        $isi = $pdf->dariView('billing::pdf.skrd', ['skrd' => $skrd, 'ttd' => $skrd->tandaTanganDataUri()]);
 
         return $pdf->respons($isi, $skrd->nomor_dokumen);
     }

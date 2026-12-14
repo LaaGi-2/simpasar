@@ -2,11 +2,11 @@
 
 namespace App\Console\Commands;
 
-use App\Models\MarketSlot;
-use App\Models\Permit;
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
-use App\Services\RentalService;
+use Modules\Market\Models\MarketSlot;
+use Modules\Billing\Models\Permit;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
+use Modules\Rental\Services\RentalService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 

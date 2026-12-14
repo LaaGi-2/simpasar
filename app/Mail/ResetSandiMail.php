@@ -19,6 +19,6 @@ class ResetSandiMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.reset-sandi');
+        return new Content(view: 'auth::emails.reset-sandi');
     }
 }

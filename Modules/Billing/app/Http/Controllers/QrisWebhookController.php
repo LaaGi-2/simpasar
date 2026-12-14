@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Billing\Http\Controllers;
 
-use App\Services\DomainException;
-use App\Services\PaymentService;
+use App\Http\Controllers\Controller;
+use Modules\Core\Exceptions\DomainException;
+use Modules\Billing\Services\PaymentService;
 use Illuminate\Http\Request;
 
 /**

@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\Administration\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\Market;
-use App\Models\User;
-use App\Services\AuditLogger;
+use Modules\Market\Models\Market;
+use Modules\Auth\Models\User;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 
 class AdminUserController extends Controller
 {
     public function index()
     {
-        return $this->responsView('super.admin', [
+        return $this->responsView('administration::super.admin', [
             'admins' => User::role('admin')->with('market')->orderBy('nama')->get(),
             'pasar' => Market::where('status', 'aktif')->orderBy('nama')->get(),
         ]);

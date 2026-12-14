@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\Billing\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\LedgerEntry;
-use App\Models\Market;
+use Modules\Billing\Models\LedgerEntry;
+use Modules\Market\Models\Market;
 
 class LedgerController extends Controller
 {
@@ -18,6 +18,6 @@ class LedgerController extends Controller
             ->where('ledger_entries.jenis_entri', 'kredit')
             ->groupBy('m.id', 'm.nama')->selectRaw('m.nama, SUM(ledger_entries.jumlah) as total')->get();
 
-        return $this->responsView('super.ledger', ['entries' => $entries, 'perPasar' => $perPasar]);
+        return $this->responsView('billing::super.ledger', ['entries' => $entries, 'perPasar' => $perPasar]);
     }
 }

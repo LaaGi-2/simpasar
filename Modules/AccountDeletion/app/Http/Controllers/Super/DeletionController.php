@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\AccountDeletion\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\UserDeletionRequest;
-use App\Services\AuditLogger;
+use Modules\AccountDeletion\Models\UserDeletionRequest;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -12,7 +12,7 @@ class DeletionController extends Controller
 {
     public function index()
     {
-        return $this->responsView('super.hapus-akun', ['list' => UserDeletionRequest::with('target', 'requester')->latest('id')->paginate(20)]);
+        return $this->responsView('accountdeletion::super.hapus-akun', ['list' => UserDeletionRequest::with('target', 'requester')->latest('id')->paginate(20)]);
     }
 
     /** Disetujui => akun dinonaktifkan (bukan dihapus fisik: riwayat SKRD/SIPT/ledger wajib utuh). */

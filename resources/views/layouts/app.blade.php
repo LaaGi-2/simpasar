@@ -7,11 +7,11 @@
     <title>@yield('judul', 'SIMPASAR') — SIMPASAR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/simpasar.css') }}">
 </head>
 
-<body>
+<body class="app">
     @php
         $nav = fn(string $rute, string $ikon, string $teks, array $cocok = []) => [
             $rute,
@@ -61,36 +61,41 @@
             }
         }
     @endphp
-    <input type="checkbox" id="navtoggle">
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+    <input type="checkbox" id="navtoggle" aria-label="Buka navigasi">
     <header class="top">
         @auth<label for="navtoggle" class="burger" aria-label="Menu"><x-icon name="menu"
                 :size="22" /></label>@endauth
-        <a href="{{ route('dashboard') }}"><img src="{{ asset('assets/logo.svg') }}" alt="Simpasar"></a>
+        <a class="brand-mark" href="{{ route('dashboard') }}"><img src="{{ asset('assets/logo.svg') }}" alt="Simpasar"></a>
         <span class="sp"></span>
         @auth
             <a class="who" href="{{ route('profil.edit') }}"><x-icon
                     name="user" /><span>{{ auth()->user()->nama }}</span></a>
             <form class="in" method="post" action="{{ route('logout') }}">@csrf<button class="who"
-                    style="border:0;font:inherit;cursor:pointer" title="Keluar"><x-icon
-                        name="log-out" /><span>Keluar</span></button></form>
+                    title="Keluar"><x-icon name="log-out" /><span>Keluar</span></button></form>
         @endauth
     </header>
+    <label class="nav-backdrop" for="navtoggle" aria-label="Tutup navigasi"></label>
     <div class="shell">
         @auth
-            <aside class="side">
+            <aside class="side" aria-label="Navigasi utama">
                 @foreach ($menu as [$judulGrup, $item])
                     <div class="grp">{{ $judulGrup }}</div>
                     @foreach ($item as [$rute, $ikon, $teks, $cocok])
-                        <a href="{{ route($rute) }}" class="{{ request()->routeIs(...$cocok) ? 'on' : '' }}"><x-icon
+                        <a href="{{ route($rute) }}" title="{{ $teks }}"
+                            class="{{ request()->routeIs(...$cocok) ? 'on' : '' }}"
+                            @if (request()->routeIs(...$cocok)) aria-current="page" @endif><x-icon
                                 :name="$ikon" />{{ $teks }}</a>
                     @endforeach
                 @endforeach
                 <div class="grp">Akun</div>
-                <a href="{{ route('profil.edit') }}" class="{{ request()->routeIs('profil.*') ? 'on' : '' }}"><x-icon
+                <a href="{{ route('profil.edit') }}" title="Profil &amp; Sandi"
+                    class="{{ request()->routeIs('profil.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('profil.*')) aria-current="page" @endif><x-icon
                         name="user" />Profil &amp; Sandi</a>
             </aside>
         @endauth
-        <main>
+        <main id="konten" tabindex="-1">
             @if (session('ok'))
                 <div class="ok">{{ session('ok') }}</div>
             @endif
@@ -104,6 +109,28 @@
             @yield('isi')
         </main>
     </div>
+    <script>
+        (() => {
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) return;
+
+                const openButton = event.target.closest('[data-dialog-open]');
+                if (openButton) {
+                    const dialog = document.getElementById(openButton.dataset.dialogOpen);
+                    if (dialog instanceof HTMLDialogElement) dialog.showModal();
+                    return;
+                }
+
+                event.target.closest('[data-dialog-close]')?.closest('dialog')?.close();
+            });
+
+            document.querySelectorAll('.action-modal').forEach((dialog) => {
+                dialog.addEventListener('click', (event) => {
+                    if (event.target === dialog) dialog.close();
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>

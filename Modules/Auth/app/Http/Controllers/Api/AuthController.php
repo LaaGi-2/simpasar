@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace Modules\Auth\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Auth\AuthController as WebAuthController;
-use App\Models\Merchant;
-use App\Models\User;
-use App\Services\ApiTokenService;
-use App\Services\AuditLogger;
+use Modules\Auth\Http\Controllers\Auth\AuthController as WebAuthController;
+use Modules\Merchant\Models\Merchant;
+use Modules\Auth\Models\User;
+use Modules\Auth\Services\ApiTokenService;
+use Modules\Auth\Http\Requests\AuthRequest;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -21,25 +22,9 @@ class AuthController extends Controller
     {
     }
 
-    public function register(Request $request)
+    public function register(AuthRequest $request)
     {
-        $request->merge([
-            'telepon' => $request->filled('telepon')
-                ? WebAuthController::normalisasiLogin($request->input('telepon'))
-                : null,
-        ]);
-        $data = $request->validate([
-            'nama' => 'required|string|max:100',
-            'email' => 'required|email|max:150|unique:users,email',
-            'telepon' => 'nullable|string|max:20|unique:users,telepon',
-            'password' => 'required|string|min:8|confirmed',
-            'nik' => 'required|digits:16|unique:merchants,nik',
-            'alamat' => 'required|string',
-            'whatsapp' => 'nullable|string|max:20',
-            'komoditas' => 'nullable|string|max:100',
-            'foto_ktp' => 'required|image|mimes:jpg,jpeg,png|max:4096',
-            'device_name' => 'nullable|string|max:100',
-        ]);
+        $data = $request->validated();
 
         $ktpPath = Storage::disk('local')->putFile('ktp', $request->file('foto_ktp'));
         $user = DB::transaction(function () use ($data, $ktpPath) {

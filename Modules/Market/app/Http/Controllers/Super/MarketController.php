@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Super;
+namespace Modules\Market\Http\Controllers\Super;
 
 use App\Http\Controllers\Controller;
-use App\Models\Market;
-use App\Services\AuditLogger;
+use Modules\Market\Models\Market;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 
 class MarketController extends Controller
 {
     public function index()
     {
-        return $this->responsView('super.pasar', ['pasar' => Market::withCount('admins')->orderBy('nama')->get()]);
+        return $this->responsView('market::super.pasar', ['pasar' => Market::withCount('admins')->orderBy('nama')->get()]);
     }
 
     public function store(Request $r)

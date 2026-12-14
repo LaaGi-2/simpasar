@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Core\Http\Controllers;
 
-use App\Models\FacilityReportPhoto;
-use App\Models\Merchant;
-use App\Models\SkrdDocument;
+use App\Http\Controllers\Controller;
+use Modules\FacilityReports\Models\FacilityReportPhoto;
+use Modules\Merchant\Models\Merchant;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Support\Facades\Storage;
 
 /** Menyajikan berkas PRIVATE (KTP, tanda tangan SKRD, foto laporan) setelah otorisasi. */

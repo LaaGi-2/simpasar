@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace Modules\Auth\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Merchant;
-use App\Models\User;
-use App\Services\AuditLogger;
+use Modules\Merchant\Models\Merchant;
+use Modules\Auth\Models\User;
+use Modules\Core\Services\AuditLogger;
+use Modules\Auth\Http\Requests\AuthRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        return view('auth::auth.login');
     }
 
     /** Masuk memakai No. Telp ATAU Email. Dibatasi 5 percobaan gagal / menit per akun+IP. */
@@ -46,24 +47,13 @@ class AuthController extends Controller
 
     public function showRegister()
     {
-        return view('auth.register');
+        return view('auth::auth.register');
     }
 
     /** Registrasi pedagang: akun + profil + foto KTP (disimpan di disk PRIVATE). Status verifikasi: tertunda. */
-    public function register(Request $r)
+    public function register(AuthRequest $r)
     {
-        $r->merge(['telepon' => $r->filled('telepon') ? self::normalisasiLogin($r->input('telepon')) : null]);
-        $d = $r->validate([
-            'nama' => 'required|string|max:100',
-            'email' => 'required|email|max:150|unique:users,email',
-            'telepon' => 'nullable|string|max:20|unique:users,telepon',
-            'password' => 'required|string|min:8|confirmed',
-            'nik' => 'required|digits:16|unique:merchants,nik',
-            'alamat' => 'required|string',
-            'whatsapp' => 'nullable|string|max:20',
-            'komoditas' => 'nullable|string|max:100',
-            'foto_ktp' => 'required|image|mimes:jpg,jpeg,png|max:4096',
-        ]);
+        $d = $r->validated();
 
         $user = DB::transaction(function () use ($d, $r) {
             $user = User::create([

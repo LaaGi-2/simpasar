@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace Modules\FacilityReports\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\FacilityReport;
-use App\Services\AuditLogger;
+use Modules\FacilityReports\Models\FacilityReport;
+use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
@@ -15,7 +15,7 @@ class ReportController extends Controller
         $list = FacilityReport::with('merchant', 'slot.zone', 'photos')
             ->whereHas('slot.zone', fn ($q) => $q->where('id_pasar', $p))->latest('id')->paginate(20);
 
-        return $this->responsView('admin.laporan', ['list' => $list]);
+        return $this->responsView('facilityreports::admin.laporan', ['list' => $list]);
     }
 
     public function update(Request $r, FacilityReport $report)
