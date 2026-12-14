@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Support\Terbilang;
+use Modules\Billing\Support\Terbilang;
 use PHPUnit\Framework\TestCase;
 
 class TerbilangTest extends TestCase

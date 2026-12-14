@@ -1,6 +1,6 @@
 {
     "name": "simpasar/merchant",
-    "description": "Merchant SIMPASAR routes",
+    "description": "Merchant profiles and identity verification.",
     "extra": {
         "laravel": {
             "providers": [],

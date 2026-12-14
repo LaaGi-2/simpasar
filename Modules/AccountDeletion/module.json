@@ -1,0 +1,11 @@
+{
+    "name": "AccountDeletion",
+    "alias": "accountdeletion",
+    "description": "Account deletion requests and decisions.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AccountDeletion\\Providers\\AccountDeletionServiceProvider"
+    ],
+    "files": []
+}

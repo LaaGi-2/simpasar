@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Services\Qris\MidtransQrisGateway;
+use Modules\Billing\Services\Qris\MidtransQrisGateway;
 use PHPUnit\Framework\TestCase;
 
 class MidtransQrisGatewayTest extends TestCase

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\RentalRequest;
-use App\Models\RetributionPayment;
-use App\Models\RetributionTariff;
-use App\Models\SkrdDocument;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\RetributionTariff;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Concerns\MenyiapkanPasar;
 use Tests\TestCase;
@@ -69,7 +69,7 @@ class SkrdBatalTerbitUlangTest extends TestCase
         $this->kirimWebhookFake(['reference' => $pay->id_referensi, 'status' => 'success', 'amount' => (string) $pay->jumlah])
             ->assertOk()->assertJson(['hasil' => 'ditolak_ganda']);
         $this->assertSame('dibatalkan', $skrd->fresh()->status);
-        $this->assertSame(0, \App\Models\Permit::count());
+        $this->assertSame(0, \Modules\Billing\Models\Permit::count());
     }
 
     public function test_skrd_dibayar_tidak_bisa_dibatalkan(): void

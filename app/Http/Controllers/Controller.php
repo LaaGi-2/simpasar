@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\DomainException;
+use Modules\Core\Exceptions\DomainException;
 use Closure;
 
 abstract class Controller

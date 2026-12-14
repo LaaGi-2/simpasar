@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\LedgerEntry;
-use App\Models\Permit;
-use App\Models\RentalRequest;
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
+use Modules\Billing\Models\LedgerEntry;
+use Modules\Billing\Models\Permit;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Concerns\MenyiapkanPasar;
 use Tests\TestCase;
@@ -22,7 +22,7 @@ class AlurSewaTest extends TestCase
     }
 
     /** Ajukan -> setujui -> buat QRIS -> kirim webhook sukses. Mengembalikan [SKRD, pembayaran]. */
-    private function alurHinggaLunas(\App\Models\User $pedagang): array
+    private function alurHinggaLunas(\Modules\Auth\Models\User $pedagang): array
     {
         $this->actingAs($pedagang)->post(route('pedagang.ajukan'), ['id_slot' => $this->slot->id])->assertSessionHasNoErrors();
         $req = RentalRequest::where('id_pengguna', $pedagang->id)->latest('id')->firstOrFail();
@@ -110,8 +110,8 @@ class AlurSewaTest extends TestCase
         $this->actingAs($pedagang)->post(route('pedagang.ajukan'), ['id_slot' => $this->slot->id]);
         $req = RentalRequest::firstOrFail();
 
-        $lain = \App\Models\Market::create(['kode_pasar' => 'PSR-X', 'nama' => 'Pasar Lain', 'kelas' => 'I', 'alamat' => '-']);
-        $adminLain = \App\Models\User::create(['nama' => 'Admin X', 'email' => 'x@uji.test', 'kata_sandi' => 'rahasia123', 'id_pasar' => $lain->id, 'path_tanda_tangan' => 'ttd/admin.png']);
+        $lain = \Modules\Market\Models\Market::create(['kode_pasar' => 'PSR-X', 'nama' => 'Pasar Lain', 'kelas' => 'I', 'alamat' => '-']);
+        $adminLain = \Modules\Auth\Models\User::create(['nama' => 'Admin X', 'email' => 'x@uji.test', 'kata_sandi' => 'rahasia123', 'id_pasar' => $lain->id, 'path_tanda_tangan' => 'ttd/admin.png']);
         $adminLain->assignRole('admin');
 
         $this->actingAs($adminLain)->post(route('admin.setujui', $req))->assertSessionHasErrors('aksi');

@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\Market;
-use App\Models\MarketSlot;
-use App\Models\MarketZone;
-use App\Models\User;
+use Modules\Market\Models\Market;
+use Modules\Market\Models\MarketSlot;
+use Modules\Market\Models\MarketZone;
+use Modules\Auth\Models\User;
 use Illuminate\Database\Seeder;
 
 /** Data demo HANYA untuk environment local. */

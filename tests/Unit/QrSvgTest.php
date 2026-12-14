@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Support\QrSvg;
+use Modules\Billing\Support\QrSvg;
 use PHPUnit\Framework\TestCase;
 
 class QrSvgTest extends TestCase

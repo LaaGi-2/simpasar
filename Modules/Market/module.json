@@ -1,0 +1,11 @@
+{
+    "name": "Market",
+    "alias": "market",
+    "description": "Markets, zones, and rental slots.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Market\\Providers\\MarketServiceProvider"
+    ],
+    "files": []
+}

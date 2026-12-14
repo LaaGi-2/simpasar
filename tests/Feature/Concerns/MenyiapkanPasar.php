@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Concerns;
 
-use App\Models\Market;
-use App\Models\MarketSlot;
-use App\Models\MarketZone;
-use App\Models\Merchant;
-use App\Models\User;
+use Modules\Market\Models\Market;
+use Modules\Market\Models\MarketSlot;
+use Modules\Market\Models\MarketZone;
+use Modules\Merchant\Models\Merchant;
+use Modules\Auth\Models\User;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\TariffSeeder;
 use Illuminate\Support\Facades\Storage;
