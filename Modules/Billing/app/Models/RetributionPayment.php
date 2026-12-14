@@ -12,7 +12,7 @@ class RetributionPayment extends BaseModel
 
     protected function casts(): array
     {
-        return ['dibuat_pada_qris' => 'datetime', 'kedaluwarsa_pada' => 'datetime', 'dibayar_pada' => 'datetime'];
+        return ['dimulai_pada' => 'datetime', 'kedaluwarsa_pada' => 'datetime', 'dibayar_pada' => 'datetime'];
     }
 
     public function skrd(): BelongsTo

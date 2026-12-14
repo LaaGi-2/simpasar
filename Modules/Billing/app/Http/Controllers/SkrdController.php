@@ -5,6 +5,7 @@ namespace Modules\Billing\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Modules\Billing\Models\RetributionPayment;
 use Modules\Billing\Models\SkrdDocument;
+use Modules\Core\Exceptions\DomainException;
 use Modules\Billing\Services\PaymentService;
 use Modules\Billing\Services\PdfService;
 use Illuminate\Http\Request;
@@ -20,10 +21,10 @@ class SkrdController extends Controller
         $this->otorisasi($skrd);
         $skrd->load('merchant.user', 'market', 'signer', 'payments', 'permit', 'slot.zone');
 
-        // Jika SKRD belum lunas, otomatis cek/sinkronkan ke Midtrans jika transaksi sudah berhasil
+        // Perbarui status checkout sebelum menampilkan halaman tagihan.
         if ($skrd->status === 'belum_dibayar') {
             $orderId = request('order_id');
-            $hasil = $this->pay->sinkronkanStatusMidtrans($skrd, $orderId);
+            $hasil = $this->pay->sinkronkanStatus($skrd, $orderId);
             if ($hasil === 'berhasil') {
                 $skrd->refresh()->load('merchant.user', 'market', 'signer', 'payments', 'permit', 'slot.zone');
             }
@@ -31,29 +32,20 @@ class SkrdController extends Controller
 
         $payment = null;
         $redirectUrl = null;
-        $snapToken = null;
-
         if ($skrd->status === 'belum_dibayar') {
-            try {
-                $payment = $this->pay->mulai($skrd);
-            } catch (\Throwable $e) {
-                $payment = $skrd->payments->sortByDesc('id')->first();
-            }
+            $payment = $this->pay->mulai($skrd);
         } else {
             $payment = $skrd->payments->sortByDesc('id')->first();
         }
 
         if ($payment) {
-            $midtrans = $this->pay->dapatkanMidtransSnap($skrd, $payment);
-            $redirectUrl = $midtrans['redirect_url'];
-            $snapToken = $midtrans['token'];
+            $redirectUrl = $payment->url_pembayaran;
         }
 
         return $this->responsView('billing::skrd.show', [
             'skrd' => $skrd,
             'payment' => $payment,
             'redirectUrl' => $redirectUrl,
-            'snapToken' => $snapToken,
         ]);
     }
 
@@ -62,7 +54,7 @@ class SkrdController extends Controller
         $this->otorisasi($skrd);
 
         $orderId = $r->query('order_id') ?? $r->input('order_id');
-        $hasil = $this->pay->sinkronkanStatusMidtrans($skrd, $orderId);
+        $hasil = $this->pay->sinkronkanStatus($skrd, $orderId);
         $skrd->refresh();
 
         if ($r->wantsJson() || $r->ajax()) {
@@ -94,19 +86,17 @@ class SkrdController extends Controller
 
         try {
             $payment = $this->pay->mulai($skrd);
-            $midtrans = $this->pay->dapatkanMidtransSnap($skrd, $payment);
-            if (! empty($midtrans['redirect_url'])) {
+            if (! empty($payment->url_pembayaran)) {
                 if (request()->expectsJson()) {
                     return response()->json(['data' => [
                         'payment' => $payment,
-                        'redirect_url' => $midtrans['redirect_url'],
-                        'snap_token' => $midtrans['token'],
+                        'redirect_url' => $payment->url_pembayaran,
                     ]], 201);
                 }
 
-                return redirect()->away($midtrans['redirect_url']);
+                return redirect()->away($payment->url_pembayaran);
             }
-        } catch (\Throwable $e) {
+        } catch (DomainException $e) {
             if (request()->expectsJson()) {
                 return response()->json(['message' => $e->getMessage()], 422);
             }
@@ -115,14 +105,13 @@ class SkrdController extends Controller
         }
 
         if (request()->expectsJson()) {
-            return $this->responsBerhasil('Tagihan pembayaran Midtrans siap.', [
+            return $this->responsBerhasil('Pembayaran simulasi siap.', [
                 'payment' => $payment,
-                'redirect_url' => $midtrans['redirect_url'] ?? null,
-                'snap_token' => $midtrans['token'] ?? null,
+                'redirect_url' => null,
             ], 201);
         }
 
-        return redirect()->route('skrd.show', $skrd)->with('ok', 'Tagihan pembayaran Midtrans siap.');
+        return redirect()->route('skrd.show', $skrd)->with('ok', 'Pembayaran simulasi siap.');
     }
 
     /** Lingkungan lokal: meniru pembayaran sukses dari penyedia (Sandbox simulasi). */

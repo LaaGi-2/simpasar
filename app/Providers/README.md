@@ -1,2 +1,2 @@
 # app/Providers
-AppServiceProvider: binding QrisGateway, macro Blueprint::jejak(), Gate::before untuk super_admin.
+AppServiceProvider: macro Blueprint::jejak(), Gate::before untuk super_admin. BillingServiceProvider binds PaymentGateway.

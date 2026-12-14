@@ -3,7 +3,6 @@
 namespace Modules\FacilityReports\Http\Controllers\Pedagang;
 
 use App\Http\Controllers\Controller;
-use Modules\FacilityReports\Models\FacilityReport;
 use Modules\Core\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +27,7 @@ class LaporanController extends Controller
         $izin = $m->activePermit;
 
         $laporan = DB::transaction(function () use ($d, $r, $m, $izin) {
-            $lap = FacilityReport::create(['id_pedagang' => $m->id, 'id_slot' => $izin?->id_slot, 'deskripsi' => $d['deskripsi']]);
+            $lap = $m->facilityReports()->create(['id_slot' => $izin?->id_slot, 'deskripsi' => $d['deskripsi']]);
             foreach ($r->file('foto', []) as $f) {
                 $lap->photos()->create(['path_foto' => Storage::disk('local')->putFile('laporan', $f), 'diunggah_oleh' => $r->user()->id]);
             }

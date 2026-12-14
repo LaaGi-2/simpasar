@@ -3,8 +3,8 @@
 namespace Modules\Profile\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Modules\Auth\Http\Controllers\Auth\AuthController;
 use Modules\Core\Services\AuditLogger;
+use Modules\Auth\Support\LoginNormalizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -28,7 +28,7 @@ class ProfileController extends Controller
     {
         $u = $r->user();
         $m = $u->merchant;
-        $r->merge(['telepon' => $r->filled('telepon') ? AuthController::normalisasiLogin($r->input('telepon')) : null]);
+        $r->merge(['telepon' => $r->filled('telepon') ? LoginNormalizer::normalize($r->input('telepon')) : null]);
 
         $aturan = ['telepon' => ['nullable', 'string', 'max:20', Rule::unique('users', 'telepon')->ignore($u->id)]];
         $identitasBebas = ! $m || ! $m->terverifikasi();

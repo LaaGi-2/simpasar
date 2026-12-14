@@ -33,17 +33,17 @@ class RentalController extends Controller
             ->get();
 
         // Otomatis sinkronkan status pembayaran dengan Midtrans jika ada SKRD belum_dibayar
-        foreach ($reqs as $r) {
-            if ($r->skrd && $r->skrd->status === 'belum_dibayar') {
-                $this->rental->sinkronkanSkrd($r->skrd);
+        foreach ($reqs as $req) {
+            if ($req->skrd && $req->skrd->status === 'belum_dibayar') {
+                $this->rental->sinkronkanSkrd($req->skrd);
             }
         }
 
+        // Sinkronisasi pembayaran dapat mengubah status SKRD dan izinnya.
+        $reqs->load('slot.zone.market', 'skrd.permit', 'skrd.payments');
+
         return $this->responsView('rental::pedagang.pengajuan', [
-            'reqs' => RentalRequest::with('slot.zone.market', 'skrd.permit', 'skrd.payments')
-                ->where('id_pengguna', auth()->id())
-                ->latest('id')
-                ->get(),
+            'reqs' => $reqs,
         ]);
     }
 

@@ -4,6 +4,7 @@ namespace Modules\Auth\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
+use Modules\Auth\Support\LoginNormalizer;
 
 class AuthRequest extends FormRequest
 {
@@ -20,8 +21,8 @@ class AuthRequest extends FormRequest
 
         $this->merge([
             'email' => is_string($email) ? Str::lower(trim($email)) : $email,
-            'telepon' => is_string($telepon) ? $this->normalisasiNomor($telepon) : $telepon,
-            'whatsapp' => is_string($whatsapp) ? $this->normalisasiNomor($whatsapp) : $whatsapp,
+            'telepon' => is_string($telepon) ? LoginNormalizer::normalize($telepon) : $telepon,
+            'whatsapp' => is_string($whatsapp) ? LoginNormalizer::normalize($whatsapp) : $whatsapp,
         ]);
     }
 
@@ -66,10 +67,5 @@ class AuthRequest extends FormRequest
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Ulangi kata sandi harus sama dengan kata sandi.',
         ];
-    }
-
-    private function normalisasiNomor(string $nomor): string
-    {
-        return (string) preg_replace('/[\s\-\.\(\)]/', '', trim($nomor));
     }
 }

@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use Modules\Auth\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ApiAuthTest extends TestCase
@@ -61,5 +63,28 @@ class ApiAuthTest extends TestCase
         ])->assertUnauthorized();
 
         $this->assertDatabaseCount('api_tokens', 0);
+    }
+
+    public function test_registration_creates_merchant_and_returns_api_token(): void
+    {
+        Storage::fake('local');
+
+        $response = $this->postJson('/api/v1/auth/register', [
+            'nama' => 'API Pedagang',
+            'nik' => '3273012345678901',
+            'email' => 'api-pedagang@example.test',
+            'alamat' => 'Jl. API',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'foto_ktp' => UploadedFile::fake()->image('ktp.jpg', 600, 400),
+            'device_name' => 'test client',
+        ])->assertCreated()
+            ->assertJsonPath('data.user.email', 'api-pedagang@example.test')
+            ->assertJsonPath('data.token.token_type', 'Bearer');
+
+        $user = User::where('email', 'api-pedagang@example.test')->firstOrFail();
+        $this->assertTrue($user->hasRole('pedagang'));
+        $this->assertDatabaseHas('api_tokens', ['id_pengguna' => $user->id, 'name' => 'test client']);
+        Storage::disk('local')->assertExists($user->merchant->foto_ktp);
     }
 }

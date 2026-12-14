@@ -146,7 +146,7 @@
         </tr>
         <tr>
             <th>Pembayaran</th>
-            <td>Melalui QRIS pada aplikasi SIMPASAR @if ($skrd->snapshot_rekening_pembayaran)
+            <td>Melalui aplikasi SIMPASAR @if ($skrd->snapshot_rekening_pembayaran)
                     , atau:<br>{!! nl2br(e($skrd->snapshot_rekening_pembayaran)) !!}
                 @endif
             </td>

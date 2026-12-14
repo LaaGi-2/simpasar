@@ -8,12 +8,12 @@ use Modules\Billing\Services\PaymentService;
 use Illuminate\Http\Request;
 
 /**
- * Webhook penyedia QRIS (POST /webhook/qris), format mengikuti driver aktif:
+ * Webhook pembayaran Midtrans (POST /webhook/midtrans); fake payload hanya dipakai oleh pengujian:
  *  - midtrans: JSON notifikasi Midtrans (order_id, status_code, gross_amount, signature_key, transaction_status, ...)
  *  - fake:     { reference, status: success|failed|expired, provider_transaction_id?, amount } + header X-Signature (HMAC-SHA256)
  * Idempoten: notifikasi berulang aman.
  */
-class QrisWebhookController extends Controller
+class PaymentWebhookController extends Controller
 {
     public function __invoke(Request $r, PaymentService $pay)
     {

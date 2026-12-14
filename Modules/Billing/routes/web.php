@@ -3,15 +3,17 @@
 use Modules\Billing\Http\Controllers\Admin\SignatureController;
 use Modules\Billing\Http\Controllers\Admin\SkrdController as AdminSkrdController;
 use Modules\Billing\Http\Controllers\PermitController;
-use Modules\Billing\Http\Controllers\QrisWebhookController;
+use Modules\Billing\Http\Controllers\PaymentReturnController;
+use Modules\Billing\Http\Controllers\PaymentWebhookController;
 use Modules\Billing\Http\Controllers\SkrdController;
 use Modules\Billing\Http\Controllers\Super\LedgerController;
 use Modules\Billing\Http\Controllers\Super\TariffController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/webhook/qris', QrisWebhookController::class)->name('webhook.qris');
+Route::post('/webhook/midtrans', PaymentWebhookController::class)->name('webhook.midtrans');
 
 Route::middleware(['auth', 'aktif'])->group(function () {
+    Route::get('/pembayaran/selesai', PaymentReturnController::class)->name('payment.finish');
     Route::get('/skrd/{skrd}', [SkrdController::class, 'show'])->name('skrd.show');
     Route::match(['get', 'post'], '/skrd/{skrd}/cek-status', [SkrdController::class, 'cekStatus'])->name('skrd.cek');
     Route::get('/skrd/{skrd}/pdf', [SkrdController::class, 'pdf'])->name('skrd.pdf');

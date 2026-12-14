@@ -125,10 +125,11 @@ class ProfilDanSandiTest extends TestCase
     {
         $u = $this->buatPedagang();
         $this->actingAs($u)->put(route('profil.update'), [
-            'nama' => 'Nama Palsu', 'nik' => '3374019999999999', 'alamat' => 'Jl. Pindah 1', 'telepon' => $u->telepon, 'whatsapp' => '0813000111',
+            'nama' => 'Nama Palsu', 'nik' => '3374019999999999', 'alamat' => 'Jl. Pindah 1', 'telepon' => ' 0812-0101-0001 ', 'whatsapp' => '0813000111',
         ])->assertSessionHasNoErrors();
 
         $m = $u->merchant->fresh();
+        $this->assertSame('081201010001', $u->fresh()->telepon);
         $this->assertSame('Budi', $m->nama);
         $this->assertSame('3374010101010001', $m->nik);
         $this->assertSame('Jl. Pindah 1', $m->alamat);
@@ -138,7 +139,7 @@ class ProfilDanSandiTest extends TestCase
 
     public function test_halaman_login_dan_profil_dapat_dibuka(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('Selamat Datang Kembali')->assertSee('No. Telp/Email');
+        $this->get(route('login'))->assertOk()->assertSee('Selamat datang kembali')->assertSee('No. Telp atau email');
         $this->get(route('password.request'))->assertOk();
         $this->actingAs($this->buatPedagang())->get(route('profil.edit'))->assertOk();
         $this->actingAs($this->admin)->get(route('profil.edit'))->assertOk();

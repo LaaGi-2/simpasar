@@ -2,7 +2,7 @@
 
 namespace Modules\Billing\Services;
 
-use Modules\Billing\Contracts\QrisGateway;
+use Modules\Billing\Contracts\PaymentGateway;
 use Modules\Billing\Models\RetributionTariff;
 use Modules\Billing\Models\SkrdDocument;
 use Modules\Core\Exceptions\DomainException;
@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 
 class SkrdService
 {
-    public function __construct(private QrisGateway $gateway)
+    public function __construct(private PaymentGateway $gateway)
     {
     }
 
@@ -55,7 +55,7 @@ class SkrdService
             : now()->startOfDay();
         $akhir = $awal->copy()->addMonth()->subDay();
 
-        // Dibulatkan ke rupiah penuh (QRIS/Midtrans hanya menerima rupiah bulat).
+        // Midtrans accepts whole-rupiah amounts.
         $jumlah = number_format(round((float) $tarif->tarif_per_m2 * (float) $slot->luas_m2, 0), 2, '.', '');
         $urutan = (int) SkrdDocument::where('id_pasar', $pasar->id)->where('id_slot', $slot->id)->lockForUpdate()->max('urutan_dokumen') + 1;
         $nomor = sprintf('%s-%s-%06d', $pasar->kode_pasar, $slot->kode_slot, $urutan);
@@ -109,7 +109,7 @@ class SkrdService
      * Batalkan SKRD yang BELUM dibayar (koreksi tarif/luas/dll). SKRD tidak dihapus: status -> 'dibatalkan'.
      *  - $terbitUlang = true : langsung terbitkan SKRD baru (tarif/data terbaru) untuk permohonan yang sama.
      *  - $terbitUlang = false: permohonan ikut dibatalkan dan lapak baru dilepas.
-     * Pembayaran QRIS yang masih tertunda ditandai gagal dan dibatalkan di penyedia (best effort);
+     * Pembayaran yang masih tertunda ditandai gagal dan dibatalkan di penyedia (best effort);
      * bila terlanjur dibayar, webhook akan ditolak sebagai pembayaran ganda (perlu refund manual, tercatat di audit).
      */
     public function batalkan(SkrdDocument $skrd, User $admin, string $alasan, bool $terbitUlang = false): ?SkrdDocument
@@ -146,7 +146,7 @@ class SkrdService
 
         foreach ($referensiBatal as $ref) {
             try {
-                $this->gateway->batalkanQr($ref);
+                $this->gateway->batalkan($ref);
             } catch (\Throwable $e) {
                 report($e); // tidak menggagalkan pembatalan; pembayaran terlambat ditolak oleh PaymentService
             }

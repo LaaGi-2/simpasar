@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 class KedaluwarsaOtomatis extends Command
 {
     protected $signature = 'simpasar:kedaluwarsa';
-    protected $description = 'Kedaluwarsakan QRIS, SKRD lewat jatuh tempo, dan SIPT yang habis masa berlaku.';
+    protected $description = 'Kedaluwarsakan pembayaran, SKRD lewat jatuh tempo, dan SIPT yang habis masa berlaku.';
 
     public function handle(RentalService $rental): int
     {

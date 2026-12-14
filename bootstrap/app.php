@@ -17,8 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'aktif' => \App\Http\Middleware\PastikanAkunAktif::class,
             'api.token' => \App\Http\Middleware\AuthenticateApiToken::class,
         ]);
-        // Webhook QRIS diverifikasi memakai signature HMAC, bukan CSRF.
-        $middleware->validateCsrfTokens(except: ['webhook/qris']);
+        // Payment webhooks verify their own signatures instead of using CSRF.
+        $middleware->validateCsrfTokens(except: ['webhook/midtrans']);
         $middleware->redirectGuestsTo('/masuk');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

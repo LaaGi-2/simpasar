@@ -90,44 +90,4 @@
         @endif
     </div>
 
-    @if ($skrd->status === 'belum_dibayar' && !empty($snapToken))
-        <script src="{{ config('simpasar.qris.midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}"
-            data-client-key="{{ config('simpasar.qris.midtrans.client_key') }}"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                function sinkronkanDanMuatUlang() {
-                    fetch('{{ route("skrd.cek", $skrd) }}', {
-                        method: 'POST',
-                        headers: {
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
-                        }
-                    }).finally(function () {
-                        window.location.reload();
-                    });
-                }
-
-                const payBtn = document.getElementById('pay-button');
-                if (payBtn && typeof window.snap !== 'undefined' && '{{ $snapToken }}' !== '' && ! '{{ $snapToken }}'.startsWith('sandbox-demo-')) {
-                    payBtn.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        window.snap.pay('{{ $snapToken }}', {
-                            onSuccess: function () {
-                                sinkronkanDanMuatUlang();
-                            },
-                            onPending: function () {
-                                sinkronkanDanMuatUlang();
-                            },
-                            onError: function () {
-                                alert('Pembayaran belum selesai atau dibatalkan.');
-                            },
-                            onClose: function () {
-                                sinkronkanDanMuatUlang();
-                            }
-                        });
-                    });
-                }
-            });
-        </script>
-    @endif
 @endsection

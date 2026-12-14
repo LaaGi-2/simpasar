@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\ResetSandiMail;
 use Modules\Auth\Models\User;
 use Modules\Core\Services\AuditLogger;
+use Modules\Auth\Support\LoginNormalizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -37,7 +38,7 @@ class PasswordResetController extends Controller
         }
         RateLimiter::hit($kunci, 300);
 
-        $login = AuthController::normalisasiLogin($d['login']);
+        $login = LoginNormalizer::normalize($d['login']);
         $user = User::where(filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'telepon', $login)->where('status', 'aktif')->first();
         if ($user) {
             $token = Str::random(64);

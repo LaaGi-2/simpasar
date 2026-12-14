@@ -8,6 +8,7 @@ use Modules\Core\Exceptions\DomainException;
 use Modules\Core\Services\AuditLogger;
 use Modules\Auth\Models\User;
 use Modules\Market\Models\MarketSlot;
+use Modules\Merchant\Models\Merchant;
 use Modules\Rental\Models\RentalRequest;
 use Modules\Billing\Models\Permit;
 use Modules\Billing\Models\SkrdDocument;
@@ -21,7 +22,7 @@ class RentalService
 
     public function sinkronkanSkrd(SkrdDocument $skrd, ?string $orderId = null): ?string
     {
-        return $this->pay->sinkronkanStatusMidtrans($skrd, $orderId);
+        return $this->pay->sinkronkanStatus($skrd, $orderId);
     }
 
     /** Pedagang memilih sewa lapak baru. NPWRD otomatis dibuatkan & SKRD diterbitkan. */
@@ -37,7 +38,7 @@ class RentalService
             if ($merchant->permits()->where('status', 'aktif')->exists()) {
                 throw new DomainException('Anda sudah memiliki penempatan aktif. Gunakan perpanjangan.');
             }
-            $this->pastikanTanpaPengajuanBerjalan($user);
+            $this->pastikanTanpaPengajuanBerjalan($merchant);
 
             // 1. Buat nomor NPWRD otomatis (random integer sepanjang 12 angka) jika belum ada
             $this->npwrd->pastikan($merchant);
@@ -74,7 +75,7 @@ class RentalService
             if (! $permit) {
                 throw new DomainException('Tidak ada SIPT aktif untuk diperpanjang.');
             }
-            $this->pastikanTanpaPengajuanBerjalan($user);
+            $this->pastikanTanpaPengajuanBerjalan($merchant);
 
             $req = RentalRequest::create([
                 'id_pengguna' => $user->id,
@@ -144,7 +145,7 @@ class RentalService
         }
     }
 
-    private function pedagangValid(User $user)
+    private function pedagangValid(User $user): Merchant
     {
         $m = $user->merchant;
         if (! $m || ! $m->terverifikasi()) {
@@ -155,10 +156,10 @@ class RentalService
     }
 
     /** Tidak boleh ada permohonan tertunda ATAU SKRD belum dibayar. */
-    private function pastikanTanpaPengajuanBerjalan(User $user): void
+    private function pastikanTanpaPengajuanBerjalan(Merchant $merchant): void
     {
-        $tertunda = RentalRequest::where('id_pengguna', $user->id)->where('status', 'tertunda')->exists();
-        $skrdAktif = SkrdDocument::where('id_pedagang', $user->merchant->id)->where('status', 'belum_dibayar')->exists();
+        $tertunda = RentalRequest::where('id_pengguna', $merchant->id_pengguna)->where('status', 'tertunda')->exists();
+        $skrdAktif = SkrdDocument::where('id_pedagang', $merchant->id)->where('status', 'belum_dibayar')->exists();
         if ($tertunda || $skrdAktif) {
             throw new DomainException('Masih ada permohonan atau SKRD yang belum selesai.');
         }

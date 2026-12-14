@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use Modules\Billing\Models\Permit;
-use Modules\Rental\Models\RentalRequest;
 use Modules\Billing\Models\RetributionPayment;
 use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -19,7 +18,6 @@ class CetakPdfTest extends TestCase
         $this->siapkanPasar();
         $pedagang = $this->buatPedagang();
         $this->actingAs($pedagang)->post(route('pedagang.ajukan'), ['id_slot' => $this->slot->id]);
-        $this->actingAs($this->admin)->post(route('admin.setujui', RentalRequest::firstOrFail()));
         $skrd = SkrdDocument::firstOrFail();
 
         $res = $this->actingAs($pedagang)->get(route('skrd.pdf', $skrd))->assertOk();

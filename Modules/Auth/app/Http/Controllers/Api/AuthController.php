@@ -3,52 +3,26 @@
 namespace Modules\Auth\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Modules\Auth\Http\Controllers\Auth\AuthController as WebAuthController;
-use Modules\Merchant\Models\Merchant;
 use Modules\Auth\Models\User;
 use Modules\Auth\Services\ApiTokenService;
+use Modules\Auth\Services\MerchantRegistrationService;
 use Modules\Auth\Http\Requests\AuthRequest;
-use Modules\Core\Services\AuditLogger;
+use Modules\Auth\Support\LoginNormalizer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-    public function __construct(private ApiTokenService $tokens)
+    public function __construct(private ApiTokenService $tokens, private MerchantRegistrationService $registration)
     {
     }
 
     public function register(AuthRequest $request)
     {
         $data = $request->validated();
-
-        $ktpPath = Storage::disk('local')->putFile('ktp', $request->file('foto_ktp'));
-        $user = DB::transaction(function () use ($data, $ktpPath) {
-            $user = User::create([
-                'nama' => $data['nama'],
-                'email' => $data['email'],
-                'telepon' => $data['telepon'] ?? null,
-                'kata_sandi' => $data['password'],
-                'status' => 'aktif',
-            ]);
-            $user->assignRole('pedagang');
-            $merchant = Merchant::create([
-                'id_pengguna' => $user->getKey(),
-                'nik' => $data['nik'],
-                'nama' => $data['nama'],
-                'alamat' => $data['alamat'],
-                'whatsapp' => $data['whatsapp'] ?? null,
-                'komoditas' => $data['komoditas'] ?? null,
-                'foto_ktp' => $ktpPath,
-            ]);
-            AuditLogger::catat('pedagang.registrasi', $merchant);
-
-            return $user;
-        });
+        $user = $this->registration->register($data, $request->file('foto_ktp'));
 
         return response()->json([
             'message' => 'Registration successful. Your identity is awaiting market admin verification.',
@@ -66,7 +40,7 @@ class AuthController extends Controller
             'password' => 'required|string',
             'device_name' => 'nullable|string|max:100',
         ]);
-        $login = WebAuthController::normalisasiLogin($data['login']);
+        $login = LoginNormalizer::normalize($data['login']);
         $column = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'telepon';
         $key = Str::lower($login).'|'.$request->ip();
 

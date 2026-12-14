@@ -3,7 +3,6 @@
 use Modules\Billing\Http\Controllers\Admin\SignatureController;
 use Modules\Billing\Http\Controllers\Admin\SkrdController as AdminSkrdController;
 use Modules\Billing\Http\Controllers\PermitController;
-use Modules\Billing\Http\Controllers\QrisWebhookController;
 use Modules\Billing\Http\Controllers\SkrdController;
 use Modules\Billing\Http\Controllers\Super\LedgerController;
 use Modules\Billing\Http\Controllers\Super\TariffController;
@@ -11,8 +10,6 @@ use App\Http\Middleware\EnsureApiJson;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(EnsureApiJson::class)->prefix('v1')->group(function () {
-    Route::post('/webhook/qris', QrisWebhookController::class)->name('webhook.qris');
-
     Route::middleware(['api.token', 'aktif'])->group(function () {
         Route::get('/skrd/{skrd}', [SkrdController::class, 'show'])->name('skrd.show');
         Route::match(['get', 'post'], '/skrd/{skrd}/status', [SkrdController::class, 'cekStatus'])->name('skrd.status');
