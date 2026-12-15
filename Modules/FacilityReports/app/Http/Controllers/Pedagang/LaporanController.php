@@ -19,12 +19,23 @@ class LaporanController extends Controller
         return $this->responsView('facilityreports::pedagang.laporan', ['laporan' => $laporan, 'izin' => $izin]);
     }
 
+    public function create()
+    {
+        $izin = auth()->user()->merchant?->activePermit()->with('slot')->first();
+
+        return $this->responsView('facilityreports::pedagang.buat', ['izin' => $izin]);
+    }
+
     public function store(Request $r)
     {
-        $d = $r->validate(['deskripsi' => 'required|string|max:2000', 'foto.*' => 'nullable|image|max:4096', 'foto' => 'nullable|array|max:5']);
+        $d = $r->validate(['judul' => 'nullable|string|max:100', 'deskripsi' => 'required|string|max:2000', 'foto.*' => 'nullable|image|max:4096', 'foto' => 'nullable|array|max:5']);
         $m = $r->user()->merchant;
         abort_unless($m && $m->terverifikasi(), 403);
         $izin = $m->activePermit;
+        // Tabel belum punya kolom judul: simpan sebagai baris pertama deskripsi.
+        if (! empty($d['judul'])) {
+            $d['deskripsi'] = $d['judul']."\n".$d['deskripsi'];
+        }
 
         $laporan = DB::transaction(function () use ($d, $r, $m, $izin) {
             $lap = $m->facilityReports()->create(['id_slot' => $izin?->id_slot, 'deskripsi' => $d['deskripsi']]);
@@ -35,6 +46,10 @@ class LaporanController extends Controller
 
             return $lap->load('slot', 'photos');
         });
+
+        if (! $r->expectsJson()) {
+            return redirect()->route('pedagang.laporan')->with('ok', 'Laporan terkirim.');
+        }
 
         return $this->responsBerhasil('Laporan terkirim.', $laporan, 201);
     }

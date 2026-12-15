@@ -1,6 +1,9 @@
-@extends('layouts.app')
+@extends(auth()->user()->hasRole('pedagang') ? 'layouts.pedagang' : 'layouts.app')
 @section('judul', 'Detail SKRD')
 @section('isi')
+    @role('pedagang')
+        <a class="pd-back" href="{{ route('pedagang.tagihan', $skrd->status === 'dibayar' ? ['status' => 'lunas'] : []) }}"><x-icon name="arrow-left" /> Kembali ke Tagihan</a>
+    @endrole
     <div class="payment-page">
         <section class="card payment-document">
             <header class="row payment-heading">
@@ -58,7 +61,9 @@
             <section class="payment-action" aria-labelledby="payment-amount">
                 <p class="muted">Jumlah yang harus dibayar</p>
                 <p id="payment-amount" class="payment-amount">Rp {{ number_format($skrd->jumlah_total, 0, ',', '.') }}</p>
-                @if ($skrd->status === 'belum_dibayar')
+                @if ($skrd->status === 'belum_dibayar' && ($pesanBayar ?? null))
+                    <p class="payment-message badge bad">{{ $pesanBayar }}</p>
+                @elseif ($skrd->status === 'belum_dibayar')
                     <div class="row payment-buttons">
                         <a id="pay-button" href="{{ $redirectUrl ?? '#' }}" target="_blank" class="btn">
                             <x-icon name="credit-card" :size="18" /> Bayar melalui Midtrans

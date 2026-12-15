@@ -21,7 +21,11 @@ class ProfileController extends Controller
     {
         $u = auth()->user();
 
-        return $this->responsView('profile::profil.edit', ['user' => $u, 'merchant' => $u->merchant]);
+        // Pedagang: menu profil lebih dulu; formulir data ada di ?bagian=data.
+        $view = ! $u->hasRole('pedagang') ? 'profile::profil.edit'
+            : (request('bagian') === 'data' ? 'profile::pedagang.data' : 'profile::pedagang.menu');
+
+        return $this->responsView($view, ['user' => $u, 'merchant' => $u->merchant]);
     }
 
     public function update(Request $r)

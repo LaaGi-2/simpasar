@@ -32,8 +32,14 @@ class SkrdController extends Controller
 
         $payment = null;
         $redirectUrl = null;
+        $pesanBayar = null;
         if ($skrd->status === 'belum_dibayar') {
-            $payment = $this->pay->mulai($skrd);
+            try {
+                $payment = $this->pay->mulai($skrd);
+            } catch (DomainException $e) {
+                // Mis. lewat jatuh tempo: dokumen tetap tampil, pembayaran tidak ditawarkan.
+                $pesanBayar = $e->getMessage();
+            }
         } else {
             $payment = $skrd->payments->sortByDesc('id')->first();
         }
@@ -46,6 +52,7 @@ class SkrdController extends Controller
             'skrd' => $skrd,
             'payment' => $payment,
             'redirectUrl' => $redirectUrl,
+            'pesanBayar' => $pesanBayar,
         ]);
     }
 

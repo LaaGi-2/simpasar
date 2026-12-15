@@ -2,6 +2,7 @@
 
 use Modules\Billing\Http\Controllers\Admin\SignatureController;
 use Modules\Billing\Http\Controllers\Admin\SkrdController as AdminSkrdController;
+use Modules\Billing\Http\Controllers\Pedagang\TagihanController;
 use Modules\Billing\Http\Controllers\PermitController;
 use Modules\Billing\Http\Controllers\PaymentReturnController;
 use Modules\Billing\Http\Controllers\PaymentWebhookController;
@@ -20,6 +21,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('/sipt/{permit}/pdf', [PermitController::class, 'pdf'])->name('sipt.pdf');
 
     Route::middleware('role:pedagang')->prefix('pedagang')->name('pedagang.')->group(function () {
+        Route::get('/tagihan', TagihanController::class)->name('tagihan');
         Route::post('/skrd/{skrd}/bayar', [SkrdController::class, 'bayar'])->name('bayar');
         Route::post('/pembayaran/{payment}/simulasi', [SkrdController::class, 'simulasi'])->name('simulasi');
     });

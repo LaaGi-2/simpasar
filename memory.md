@@ -69,6 +69,10 @@ Pembayaran memakai satu gateway Midtrans Snap redirect, webhook signature, cek s
 untuk lokal/test. QR-renderer dan dependency QR yang tidak lagi dipakai sudah dihapus. UI halaman tidak diubah.
 Midtrans Snap unit tests lulus; lihat STATUS JUJUR untuk hasil suite lainnya.
 
+- **Tampilan pedagang** (mockup Android): layout `layouts/pedagang` + `public/assets/pedagang.css` (semua aturan diawali `.pd`),
+  navigasi bawah Beranda/Tagihan/Laporan/Profil. Admin & Super Admin tetap `layouts/app`. Rute baru: `pedagang.tagihan`,
+  `pedagang.laporan.create`. Judul laporan disimpan sebagai baris pertama `facility_reports.deskripsi` (belum ada kolomnya).
+
 ## Fitur aplikasi
 cetak SKRD/SIPT PDF · edit profil/unggah ulang KTP · reset & ganti sandi · rate limit login ·
 UI batalkan/terbitkan ulang SKRD + daftar SKRD admin (`/admin/skrd`) · redesain UI + ikon Lucide · feature test (tests/Feature).

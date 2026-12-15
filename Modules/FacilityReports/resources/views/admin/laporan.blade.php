@@ -15,7 +15,7 @@
                 <tr>
                     <td>{{ $l->dilaporkan_pada->format('d/m/Y') }}</td>
                     <td>{{ $l->merchant->nama }}<br>{{ $l->slot?->kode_slot }}</td>
-                    <td>{{ $l->deskripsi }}</td>
+                    <td style="white-space:pre-line">{{ $l->deskripsi }}</td>
                     <td>
                         @foreach ($l->photos as $f)
                             <a href="{{ route('berkas.foto', $f) }}" target="_blank">foto {{ $loop->iteration }}</a>

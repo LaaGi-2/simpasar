@@ -1,0 +1,905 @@
+/* SIMPASAR — tampilan pedagang (mengikuti mockup Android, palet halaman Login). Semua aturan diawali .pd */
+body.pd {
+  --peach: #EEB585;
+  --orange: #FD7E14;
+  --orange-d: #F48A33;
+  --soft: #FFF5EA;
+  --ink: #1c1c1c;
+  --grey: #6b7280;
+  --nav-h: 76px;
+  min-height: 100vh;
+  background: var(--peach);
+  color: var(--ink);
+  font: 14px/1.5 var(--font);
+}
+
+/* lengkung oranye & ilustrasi pasar samar di belakang konten */
+.pd::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  left: 50%;
+  bottom: var(--nav-h);
+  width: min(100%, 440px);
+  height: 300px;
+  transform: translateX(-50%);
+  background: url("market-illustration.png") center bottom / contain no-repeat;
+  opacity: .25;
+}
+
+.pd::after {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: auto 0 0;
+  height: 240px;
+  background: radial-gradient(135% 100% at 50% 0, transparent 69.5%, var(--orange-d) 70%);
+}
+
+.pd [hidden] {
+  display: none !important;
+}
+
+.pd a {
+  text-decoration: none;
+}
+
+.pd :focus-visible {
+  outline: 3px solid #7a3d08;
+  outline-offset: 2px;
+}
+
+.pd-skip {
+  position: fixed;
+  top: -60px;
+  left: 8px;
+  z-index: 50;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pd-skip:focus {
+  top: 8px;
+}
+
+.pd-app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 24px calc(var(--nav-h) + 32px);
+}
+
+.pd main {
+  padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- kepala halaman ---------- */
+.pd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 34px 0 32px;
+  color: #fff;
+}
+
+.pd-head img {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+
+.pd-head p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pd-head h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pd a.pd-bell {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+}
+
+.pd-bell span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #fff;
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.pd-title {
+  padding: 48px 0 32px;
+  color: #fff;
+  text-align: center;
+}
+
+.pd-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---------- kartu ---------- */
+.pd-card,
+.pd-panel,
+.pd-item,
+.pd .card {
+  background: #fff;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.pd-card {
+  position: relative;
+  margin-bottom: 24px;
+  padding: 26px 22px;
+  border-radius: 34px;
+}
+
+/* "pegangan" di sisi kartu */
+.pd-card--grip::before,
+.pd-card--grip::after {
+  content: "";
+  position: absolute;
+  top: 140px;
+  width: 24px;
+  height: 148px;
+  border-radius: 12px;
+  background: linear-gradient(#fff, #fff) center / 6px 132px no-repeat, var(--peach);
+}
+
+.pd-card--grip::before {
+  left: -12px;
+}
+
+.pd-card--grip::after {
+  right: -12px;
+}
+
+.pd-panel {
+  margin-bottom: 16px;
+  padding: 14px;
+  box-shadow: 0 4px 10px rgba(120, 60, 10, .14);
+}
+
+.pd-item {
+  margin-bottom: 18px;
+  padding: 18px 16px;
+}
+
+.pd-item p {
+  margin: 8px 0;
+}
+
+.pd-item__top,
+.pd-item__bottom,
+.pd-lapak {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pd-item__top {
+  align-items: flex-start;
+}
+
+.pd-item h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.pd-item__bottom {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.pd-item__bottom strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pd-empty {
+  color: var(--grey);
+  text-align: center;
+}
+
+/* ---------- tombol & lencana ---------- */
+.pd .btn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.pd .btn.o {
+  border: 1.5px solid var(--peach);
+  background: #fff;
+  color: var(--ink) !important;
+}
+
+.pd .btn.block {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 99px;
+  font-size: 14px;
+}
+
+.pd .badge {
+  flex: none;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pd .badge.ok2 {
+  background: #BEFFC7;
+  color: #146c43;
+}
+
+.pd .badge.warn {
+  background: #FFF5BD;
+  color: #6b4e0a;
+}
+
+.pd .badge.bad {
+  background: #FFE1DC;
+  color: #c62828;
+}
+
+.pd button.pd-link {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  color: #9a4b06;
+  font: 500 13px var(--font);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pd a.pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- beranda ---------- */
+.pd-lapak {
+  align-items: center;
+  margin: 0 4px 24px;
+}
+
+.pd-lapak h2,
+.pd-lapak p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pd-lapak p {
+  color: var(--grey);
+}
+
+.pd .pd-lapak .badge {
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.pd-label {
+  margin: 0 4px;
+  color: #777;
+  font-weight: 600;
+}
+
+.pd-total {
+  margin: 0 4px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.pd-due {
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.pd-due strong {
+  color: #e5484d;
+  font-weight: 600;
+}
+
+.pd-quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 2px solid var(--orange);
+}
+
+.pd .pd-quick > * {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 12px var(--font);
+  cursor: pointer;
+}
+
+.pd-quick span {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+}
+
+.pd-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 8px 12px;
+}
+
+.pd-section h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pd-section a {
+  color: #7a3d12;
+  font-weight: 500;
+}
+
+/* ---------- pencarian, tab, filter ---------- */
+.pd-search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.pd label.pd-search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.pd-search .ic {
+  color: #FFA500;
+}
+
+.pd label.pd-search input {
+  min-width: 0;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.pd-search:focus-within,
+.pd-filter:focus-within {
+  outline: 2px solid var(--orange);
+}
+
+.pd label.pd-filter {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 42px;
+  place-items: center;
+  margin: 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  color: #FFA500;
+}
+
+.pd-filter select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pd-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pd .pd-tabs a {
+  padding: 9px;
+  border-radius: 12px;
+  color: var(--grey);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pd .pd-tabs a[aria-current="page"] {
+  background: var(--orange);
+  color: #fff;
+}
+
+.pd a.pd-split {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pd-split span {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  border-radius: 12px 4px 4px 12px;
+  background: var(--orange);
+}
+
+.pd-split span:first-child {
+  flex: 1;
+}
+
+.pd-split span:last-child {
+  width: 50px;
+  border-radius: 4px 12px 12px 4px;
+}
+
+/* ---------- formulir ---------- */
+.pd-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pd-person > span {
+  display: grid;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f8f9fa;
+  color: var(--grey);
+}
+
+.pd-person h2 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.pd-person p {
+  margin: 0;
+  color: var(--grey);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.pd label.pd-field {
+  display: block;
+  margin: 0 0 12px;
+  padding: 14px 16px 8px;
+  border: 1px solid #8a8f98;
+  border-radius: 14px;
+}
+
+.pd label.pd-field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(253, 126, 20, .18);
+}
+
+.pd-field > span {
+  display: block;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pd .pd-field input,
+.pd .pd-field textarea {
+  padding: 8px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.pd-attach {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.pd-attach > span {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.pd .pd-attach label {
+  margin: 0;
+  color: #fff;
+  background: var(--orange-d);
+}
+
+.pd-attach label:focus-within {
+  outline: 3px solid #7a3d08;
+  outline-offset: 2px;
+}
+
+.pd-hint {
+  margin: 8px 2px 18px;
+  font-size: 12px;
+}
+
+.pd-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.pd .pd-actions > * {
+  display: grid;
+  min-height: 46px;
+  place-items: center;
+  border: 0;
+  color: #fff;
+  font: 600 15px var(--font);
+  cursor: pointer;
+}
+
+.pd-actions a {
+  width: 34%;
+  border-radius: 14px 4px 4px 14px;
+  background: var(--grey);
+}
+
+.pd-actions button {
+  flex: 1;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--orange);
+}
+
+.pd-form {
+  display: grid;
+  gap: 10px;
+}
+
+.pd select,
+.pd .card input:not([type=checkbox]),
+.pd .card textarea {
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.pd .card textarea {
+  min-height: 90px;
+}
+
+.pd .card input:disabled {
+  color: var(--grey);
+}
+
+.pd-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ---------- profil ---------- */
+.pd a.pd-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pd-primary span,
+.pd-menu span {
+  flex: 1;
+  text-align: left;
+}
+
+.pd-menu {
+  margin-top: 16px;
+  padding: 6px 16px;
+  border: 1px solid #8a8f98;
+  border-radius: 16px;
+}
+
+.pd .pd-menu > * {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  background: none;
+  color: var(--ink);
+  font: 500 14px var(--font);
+  cursor: pointer;
+}
+
+.pd .pd-menu > :last-child {
+  border-bottom: 0;
+}
+
+.pd-menu .ic {
+  color: var(--grey);
+}
+
+.pd button.pd-logout {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 99px;
+  background: #e5383b;
+  color: #fff;
+  font: 600 16px var(--font);
+  cursor: pointer;
+}
+
+/* ---------- dialog ---------- */
+.pd-dialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: var(--ink);
+}
+
+.pd-dialog > div {
+  padding: 24px;
+}
+
+.pd-dialog::backdrop {
+  background: rgba(40, 20, 5, .5);
+}
+
+.pd-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.pd-dialog h3 {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.pd-dialog p {
+  margin: 6px 0 12px;
+}
+
+.pd-pre {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.pd-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pd-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ---------- pesan, data akun, SKRD ---------- */
+.pd .ok,
+.pd .err {
+  border-radius: 14px;
+}
+
+.pd .card {
+  margin-bottom: 16px;
+  padding: 20px 18px;
+}
+
+.pd .card h2 {
+  font-size: 15px;
+}
+
+.pd .payment-heading {
+  justify-content: space-between;
+}
+
+.pd .payment-heading h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pd .document-number {
+  display: grid;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-block: 1px solid #f0e2d3;
+  overflow-wrap: anywhere;
+}
+
+.pd .detail-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.pd .detail-list dt {
+  color: var(--grey);
+  font-size: 12px;
+}
+
+.pd .detail-list dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pd .document-section {
+  margin-top: 18px;
+}
+
+.pd .payment-action {
+  padding-top: 18px;
+  text-align: center;
+}
+
+.pd .payment-amount {
+  margin: 0 0 14px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.pd .payment-buttons {
+  justify-content: center;
+}
+
+.pd p.payment-message {
+  display: inline-block;
+  white-space: normal;
+  border-radius: 10px;
+}
+
+.pd .pagination {
+  justify-content: center;
+}
+
+.pd .pagination li > * {
+  background: #fff;
+}
+
+.pd .pagination li.active > * {
+  background: var(--orange);
+}
+
+/* ---------- navigasi bawah ---------- */
+.pd-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 480px);
+  min-height: var(--nav-h);
+  padding: 8px 8px calc(6px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+  box-shadow: 0 -4px 14px rgba(90, 50, 20, .1);
+}
+
+.pd .pd-nav a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pd-nav span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.pd .pd-nav a[aria-current="page"] {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.pd-nav a[aria-current="page"] span {
+  background: var(--orange);
+  color: #fff;
+}

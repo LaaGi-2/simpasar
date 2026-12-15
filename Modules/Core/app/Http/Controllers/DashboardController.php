@@ -36,9 +36,12 @@ class DashboardController extends Controller
                 'merchant' => $m,
                 'izin' => $m?->activePermit()->with('slot.zone.market')->first(),
                 'skrd_belum' => $m ? SkrdDocument::where('id_pedagang', $m->id)->where('status', 'belum_dibayar')->get() : collect(),
+                'riwayat' => $m ? SkrdDocument::where('id_pedagang', $m->id)->latest('awal_periode')->latest('id')->take(3)->get() : collect(),
             ];
         }
 
-        return $this->responsView('core::dashboard', $data);
+        $view = $u->hasAnyRole(['super_admin', 'admin']) ? 'core::dashboard' : 'core::pedagang.beranda';
+
+        return $this->responsView($view, $data);
     }
 }
