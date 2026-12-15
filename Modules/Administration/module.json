@@ -1,0 +1,11 @@
+{
+    "name": "Administration",
+    "alias": "administration",
+    "description": "Super-admin account management and audit views.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Administration\\Providers\\AdministrationServiceProvider"
+    ],
+    "files": []
+}

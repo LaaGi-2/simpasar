@@ -1,0 +1,11 @@
+{
+    "name": "FacilityReports",
+    "alias": "facilityreports",
+    "description": "Merchant facility reports and admin handling.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\FacilityReports\\Providers\\FacilityReportsServiceProvider"
+    ],
+    "files": []
+}

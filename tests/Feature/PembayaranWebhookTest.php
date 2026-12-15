@@ -2,10 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\Permit;
-use App\Models\RentalRequest;
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
+use Modules\Billing\Models\Permit;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Concerns\MenyiapkanPasar;
 use Tests\TestCase;
@@ -19,7 +18,6 @@ class PembayaranWebhookTest extends TestCase
         $this->siapkanPasar();
         $pedagang = $this->buatPedagang();
         $this->actingAs($pedagang)->post(route('pedagang.ajukan'), ['id_slot' => $this->slot->id]);
-        $this->actingAs($this->admin)->post(route('admin.setujui', RentalRequest::firstOrFail()));
         $skrd = SkrdDocument::firstOrFail();
         $this->actingAs($pedagang)->post(route('pedagang.bayar', $skrd))->assertSessionHasNoErrors();
 
@@ -56,10 +54,24 @@ class PembayaranWebhookTest extends TestCase
         $this->assertSame(0, Permit::count());
     }
 
-    public function test_qr_tampil_sebagai_gambar_di_halaman_skrd(): void
+    public function test_payment_button_is_available_on_skrd_page(): void
     {
         [$skrd, , $pedagang] = $this->siapkanTagihan();
-        $this->actingAs($pedagang)->get(route('skrd.show', $skrd))->assertOk()->assertSee('data:image/svg+xml;base64,', false);
+        $this->actingAs($pedagang)->get(route('skrd.show', $skrd))
+            ->assertOk()
+            ->assertSee('Bayar melalui Midtrans');
+    }
+
+    public function test_snap_finish_returns_to_the_related_skrd(): void
+    {
+        [$skrd, $payment, $pedagang] = $this->siapkanTagihan();
+
+        $this->actingAs($pedagang)
+            ->get(route('payment.finish', ['order_id' => $payment->id_referensi]))
+            ->assertRedirect(route('skrd.show', [
+                'skrd' => $skrd->id,
+                'order_id' => $payment->id_referensi,
+            ]));
     }
 
     public function test_pedagang_lain_tidak_boleh_membuka_skrd(): void

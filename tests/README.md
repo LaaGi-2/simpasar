@@ -1,5 +1,5 @@
 # tests
-- `Unit/` — Terbilang, gateway Midtrans (signature & pemetaan status), QrSvg. Tidak butuh database.
+- `Unit/` — Terbilang, Midtrans Snap gateway (redirect, signature, dan status). Tidak butuh database.
 - `Feature/` — alur sewa->SKRD->bayar->SIPT, webhook (idempoten, signature, nominal, kedaluwarsa), perpanjangan,
   batal/terbit ulang SKRD, cetak PDF, login/reset/ganti sandi/unggah ulang KTP.
 

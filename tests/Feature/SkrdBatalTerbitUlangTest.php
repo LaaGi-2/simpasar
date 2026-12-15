@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\RentalRequest;
-use App\Models\RetributionPayment;
-use App\Models\RetributionTariff;
-use App\Models\SkrdDocument;
+use Modules\Rental\Models\RentalRequest;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\RetributionTariff;
+use Modules\Billing\Models\SkrdDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Feature\Concerns\MenyiapkanPasar;
 use Tests\TestCase;
@@ -19,7 +19,6 @@ class SkrdBatalTerbitUlangTest extends TestCase
         $this->siapkanPasar();
         $pedagang = $this->buatPedagang();
         $this->actingAs($pedagang)->post(route('pedagang.ajukan'), ['id_slot' => $this->slot->id]);
-        $this->actingAs($this->admin)->post(route('admin.setujui', RentalRequest::firstOrFail()));
 
         return SkrdDocument::firstOrFail();
     }
@@ -69,7 +68,7 @@ class SkrdBatalTerbitUlangTest extends TestCase
         $this->kirimWebhookFake(['reference' => $pay->id_referensi, 'status' => 'success', 'amount' => (string) $pay->jumlah])
             ->assertOk()->assertJson(['hasil' => 'ditolak_ganda']);
         $this->assertSame('dibatalkan', $skrd->fresh()->status);
-        $this->assertSame(0, \App\Models\Permit::count());
+        $this->assertSame(0, \Modules\Billing\Models\Permit::count());
     }
 
     public function test_skrd_dibayar_tidak_bisa_dibatalkan(): void
@@ -82,7 +81,7 @@ class SkrdBatalTerbitUlangTest extends TestCase
 
     public function test_halaman_daftar_skrd_admin(): void
     {
-        $this->skrdBelumBayar();
-        $this->actingAs($this->admin)->get(route('admin.skrd'))->assertOk()->assertSee('SKRD/PSR-T/', false);
+        $skrd = $this->skrdBelumBayar();
+        $this->actingAs($this->admin)->get(route('admin.skrd'))->assertOk()->assertSee($skrd->nomor_dokumen);
     }
 }

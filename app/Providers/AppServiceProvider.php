@@ -2,35 +2,21 @@
 
 namespace App\Providers;
 
-use App\Contracts\QrisGateway;
-use App\Services\Qris\FakeQrisGateway;
-use App\Services\Qris\MidtransQrisGateway;
+use Modules\Auth\Models\User;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void
-    {
-        // Driver QRIS dipilih lewat config/simpasar.php. Tambahkan driver penyedia nyata di sini.
-        $this->app->bind(QrisGateway::class, function () {
-            return match (config('simpasar.qris.driver')) {
-                'midtrans' => new MidtransQrisGateway(
-                    (string) config('simpasar.qris.midtrans.server_key'),
-                    (bool) config('simpasar.qris.midtrans.is_production'),
-                    (int) config('simpasar.qris.expiry_menit'),
-                ),
-                default => $this->app->environment('production')
-                    ? throw new \RuntimeException('QRIS_DRIVER=fake tidak boleh dipakai di production.')
-                    : new FakeQrisGateway(),
-            };
-        });
-    }
-
     public function boot(): void
     {
+        Relation::morphMap([
+            'App\\Models\\User' => User::class,
+        ]);
+
         // Markup paginasi sederhana (distyle di public/assets/simpasar.css), bukan varian Tailwind.
         Paginator::useBootstrapFour();
 

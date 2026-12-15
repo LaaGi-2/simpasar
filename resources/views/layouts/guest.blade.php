@@ -13,7 +13,7 @@
     <a href="{{ route('login') }}"><img src="{{ asset('assets/logo.svg') }}" alt="Simpasar — From Rakyat To Rakyat"></a>
     @hasSection('seni')<img class="art" src="{{ asset('assets/market-illustration.png') }}" alt="" style="height:auto">@endif
   </div>
-  <div class="sheet">
+  <div class="sheet @yield('sheet-class')">
     @if(session('ok'))<div class="ok">{{ session('ok') }}</div>@endif
     @if($errors->any())<div class="err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
     @yield('isi')

@@ -1,0 +1,11 @@
+{
+    "name": "Rental",
+    "alias": "rental",
+    "description": "Rental applications, approvals, and renewals.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Rental\\Providers\\RentalServiceProvider"
+    ],
+    "files": []
+}

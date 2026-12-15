@@ -2,18 +2,18 @@
 
 namespace App\Console\Commands;
 
-use App\Models\MarketSlot;
-use App\Models\Permit;
-use App\Models\RetributionPayment;
-use App\Models\SkrdDocument;
-use App\Services\RentalService;
+use Modules\Market\Models\MarketSlot;
+use Modules\Billing\Models\Permit;
+use Modules\Billing\Models\RetributionPayment;
+use Modules\Billing\Models\SkrdDocument;
+use Modules\Rental\Services\RentalService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 class KedaluwarsaOtomatis extends Command
 {
     protected $signature = 'simpasar:kedaluwarsa';
-    protected $description = 'Kedaluwarsakan QRIS, SKRD lewat jatuh tempo, dan SIPT yang habis masa berlaku.';
+    protected $description = 'Kedaluwarsakan pembayaran, SKRD lewat jatuh tempo, dan SIPT yang habis masa berlaku.';
 
     public function handle(RentalService $rental): int
     {

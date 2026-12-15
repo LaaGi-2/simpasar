@@ -1,0 +1,30 @@
+{
+    "name": "simpasar/facilityreports",
+    "description": "SIMPASAR facility reports feature.",
+    "authors": [
+        {
+            "name": "SIMPASAR contributors",
+            "email": ""
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\FacilityReports\\": "app/",
+            "Modules\\FacilityReports\\Database\\Factories\\": "database/factories/",
+            "Modules\\FacilityReports\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\FacilityReports\\Tests\\": "tests/"
+        }
+    }
+}

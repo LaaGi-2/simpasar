@@ -15,8 +15,8 @@
         <env name="SESSION_DRIVER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync" force="true"/>
         <env name="MAIL_MAILER" value="array" force="true"/>
-        <env name="QRIS_DRIVER" value="fake" force="true"/>
-        <env name="QRIS_WEBHOOK_SECRET" value="rahasia-test" force="true"/>
+        <env name="PAYMENT_DRIVER" value="fake" force="true"/>
+        <env name="PAYMENT_WEBHOOK_SECRET" value="rahasia-test" force="true"/>
         <env name="SEED_PASSWORD" value="password123" force="true"/>
     </php>
 </phpunit>

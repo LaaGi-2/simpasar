@@ -1,18 +1,19 @@
 {
     "name": "simpasar/simpasar",
     "type": "project",
-    "description": "SIMPASAR - Sistem Informasi Manajemen Pasar (retribusi, SKRD, SIPT, QRIS).",
+    "description": "SIMPASAR - Sistem Informasi Manajemen Pasar (retribusi, SKRD, SIPT, pembayaran).",
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "bacon/bacon-qr-code": "^3.1",
         "dompdf/dompdf": "^3.0",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
+        "nwidart/laravel-modules": "^13.0",
         "spatie/laravel-permission": "^8.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "mockery/mockery": "^1.6",
         "phpunit/phpunit": "^12.0"
     },
     "autoload": {
@@ -26,7 +27,21 @@
         ],
         "test": "@php artisan test"
     },
-    "config": { "optimize-autoloader": true, "preferred-install": "dist", "sort-packages": true },
+    "config": {
+        "allow-plugins": {
+            "wikimedia/composer-merge-plugin": true
+        },
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "extra": {
+        "merge-plugin": {
+            "include": [
+                "Modules/*/composer.json"
+            ]
+        }
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }
