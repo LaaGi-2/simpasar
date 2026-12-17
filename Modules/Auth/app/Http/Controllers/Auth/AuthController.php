@@ -22,7 +22,6 @@ class AuthController extends Controller
         return view('auth::auth.login');
     }
 
-    /** Masuk memakai No. Telp ATAU Email. Dibatasi 5 percobaan gagal / menit per akun+IP. */
     public function login(Request $r)
     {
         $d = $r->validate(['login' => 'required|string|max:150', 'password' => 'required']);
@@ -51,7 +50,6 @@ class AuthController extends Controller
         return view('auth::auth.register');
     }
 
-    /** Registrasi pedagang: akun + profil + foto KTP (disimpan di disk PRIVATE). Status verifikasi: tertunda. */
     public function register(AuthRequest $r)
     {
         $user = $this->registration->register($r->validated(), $r->file('foto_ktp'));
@@ -59,7 +57,7 @@ class AuthController extends Controller
         Auth::login($user);
 
         return redirect('/')->with('ok', 'Registrasi berhasil. Menunggu verifikasi KTP oleh Admin Pasar.');
-    }
+    }           
 
     public function logout(Request $r)
     {

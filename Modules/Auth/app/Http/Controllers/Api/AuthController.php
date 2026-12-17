@@ -31,7 +31,7 @@ class AuthController extends Controller
                 'user' => $this->userData($user),
             ],
         ], 201);
-    }
+    }           
 
     public function login(Request $request)
     {

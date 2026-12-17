@@ -17,7 +17,8 @@ Route::middleware(EnsureApiJson::class)->prefix('v1')->group(function () {
         Route::middleware('role:super_admin')->prefix('super-admin')->name('super-admin.')->group(function () {
             Route::get('/markets', [MarketController::class, 'index'])->name('markets');
             Route::post('/markets', [MarketController::class, 'store'])->name('markets.store');
-            Route::put('/markets/{market}', [MarketController::class, 'update'])->name('markets.update');
+            Route::patch('/markets/{market}', [MarketController::class, 'update'])->name('markets.update');
+            Route::delete('/markets/{market}', [MarketController::class, 'destroy'])->name('markets.destroy');
         });
     });
 });

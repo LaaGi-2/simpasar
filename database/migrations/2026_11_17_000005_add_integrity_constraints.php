@@ -16,7 +16,25 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $s = [
+        if (DB::getDriverName() === 'sqlite') {
+            $statements = [
+                // Partial unique indexes (SQLite treats NULLs as distinct in unique indexes,
+                // so filtering with WHERE enforces uniqueness only when the condition holds)
+                "CREATE UNIQUE INDEX uq_permit_satu_aktif_per_pedagang ON permits (id_pedagang) WHERE status = 'aktif'",
+                "CREATE UNIQUE INDEX uq_request_satu_tertunda_per_pengguna ON rental_requests (id_pengguna) WHERE status = 'tertunda'",
+                "CREATE UNIQUE INDEX uq_request_satu_tertunda_per_slot ON rental_requests (id_slot) WHERE status = 'tertunda'",
+                "CREATE UNIQUE INDEX uq_payment_satu_berhasil_per_skrd ON retribution_payments (id_skrd) WHERE status = 'berhasil'",
+            ];
+
+            foreach ($statements as $sql) {
+                DB::statement($sql);
+            }
+
+            return;
+        }
+
+        // MySQL / MariaDB
+        $statements = [
             "ALTER TABLE retribution_tariffs ADD CONSTRAINT chk_tariff_rate_positive CHECK (tarif_per_m2 >= 0)",
             "ALTER TABLE retribution_tariffs ADD CONSTRAINT chk_tariff_dates CHECK (berlaku_sampai IS NULL OR berlaku_sampai >= berlaku_dari)",
             "ALTER TABLE skrd_documents ADD CONSTRAINT chk_skrd_period CHECK (akhir_periode >= awal_periode)",
@@ -37,7 +55,8 @@ return new class extends Migration
             "ALTER TABLE retribution_payments ADD COLUMN kunci_skrd_berhasil BIGINT UNSIGNED AS (IF(status = 'berhasil', id_skrd, NULL)) VIRTUAL",
             "ALTER TABLE retribution_payments ADD UNIQUE KEY uq_payment_satu_berhasil_per_skrd (kunci_skrd_berhasil)",
         ];
-        foreach ($s as $sql) {
+
+        foreach ($statements as $sql) {
             DB::statement($sql);
         }
     }

@@ -35,10 +35,10 @@
             <p class="muted pd-hint">Maksimal 5 foto, masing-masing 4 MB.
                 @if ($izin) Laporan untuk lapak {{ $izin->slot->kode_slot }}. @endif</p>
 
-            <div class="pd-actions">
+            <div class="pd-actions">'pedagang.laporan'
                 <a href="{{ route('pedagang.laporan') }}">Kembali</a>
                 <button @disabled(! auth()->user()->merchant?->terverifikasi())>Kirim</button>
-            </div>
+            </div>'pedagang.laporan'
         </form>
     </section>
 @endsection

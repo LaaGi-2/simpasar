@@ -32,6 +32,14 @@ class MarketController extends Controller
 
         return $this->responsBerhasil('Pasar diperbarui.', $market);
     }
+    
+    public function destroy(Market $market)
+    {
+        $market->delete();
+        AuditLogger::catat('pasar.dihapus', $market, $market->toArray(), null);
+
+        return $this->responsBerhasil('Pasar dihapus.');
+    }
 
     private function rules(?int $id = null): array
     {
