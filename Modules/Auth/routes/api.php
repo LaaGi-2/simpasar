@@ -11,9 +11,9 @@ Route::middleware(EnsureApiJson::class)->prefix('v1')->group(function () {
         Route::post('/login', [ApiAuthController::class, 'login'])->name('login');
         Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->name('password.email');
         Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.reset');
-
         Route::middleware('api.token')->group(function () {
             Route::get('/me', [ApiAuthController::class, 'me'])->name('me');
+            Route::put('/update/{id}', [ApiAuthController::class, 'update'])->name('update');
             Route::post('/logout', [ApiAuthController::class, 'logout'])->name('logout');
             Route::post('/logout-all', [ApiAuthController::class, 'logoutAll'])->name('logout-all');
         });

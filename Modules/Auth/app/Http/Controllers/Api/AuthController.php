@@ -33,14 +33,15 @@ class AuthController extends Controller
         ], 201);
     }           
 
+
     public function login(Request $request)
     {
         $data = $request->validate([
-            'login' => 'required|string|max:150',
+            'email' => 'required|string|max:150',
             'password' => 'required|string',
             'device_name' => 'nullable|string|max:100',
         ]);
-        $login = LoginNormalizer::normalize($data['login']);
+        $login = LoginNormalizer::normalize($data['email']);
         $column = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'telepon';
         $key = Str::lower($login).'|'.$request->ip();
 
@@ -68,16 +69,53 @@ class AuthController extends Controller
         ]);
     }
 
+    public function update(Request $request, $id)
+{
+    $user = User::findOrFail($id);
+
+    if ($request->user()->id !== $user->id) {
+        return response()->json([
+            'message' => 'Forbidden. Anda tidak berhak mengubah data user ini.',
+        ], 403);
+    }
+
+    $validated = $request->validate([
+        'email'    => 'sometimes|email|max:150|unique:users,email,' . $user->id,
+        'password' => 'sometimes|string|min:6',
+        'no_hp'    => 'sometimes|string|max:20',
+    ]);
+
+    if (array_key_exists('email', $validated)) {
+        $user->email = $validated['email'];
+    }
+
+    if (array_key_exists('password', $validated)) {
+        $user->kata_sandi = Hash::make($validated['password']);
+    }
+
+    if (array_key_exists('no_hp', $validated)) {
+        $user->telepon = $validated['no_hp'];
+    }
+
+    $user->save();
+
+    return response()->json([
+        'message' => 'Data user berhasil diperbarui.',
+        'data'    => $this->userData($user->fresh()),
+    ], 200);
+}
+
     public function me(Request $request)
     {
         return response()->json(['data' => $this->userData($request->user())]);
     }
 
+
     public function logout(Request $request)
     {
         $this->tokens->revoke((int) $request->attributes->get('api_token_id'));
 
-        return response()->json(['message' => 'Token revoked.']);
+        return response()->json(['message' => 'User logged out.']);
     }
 
     public function logoutAll(Request $request)

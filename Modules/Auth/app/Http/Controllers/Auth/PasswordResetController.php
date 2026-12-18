@@ -27,18 +27,18 @@ class PasswordResetController extends Controller
 
     public function sendLink(Request $r)
     {
-        $d = $r->validate(['login' => 'required|string|max:150']);
+        $d = $r->validate(['email' => 'required|string|max:150']);
         $kunci = 'reset|'.$r->ip();
         if (RateLimiter::tooManyAttempts($kunci, 5)) {
             if ($r->expectsJson()) {
                 return response()->json(['message' => 'Terlalu banyak permintaan. Coba lagi beberapa menit lagi.'], 429);
             }
 
-            return back()->withErrors(['login' => 'Terlalu banyak permintaan. Coba lagi beberapa menit lagi.']);
+            return back()->withErrors(['email' => 'Terlalu banyak permintaan. Coba lagi beberapa menit lagi.']);
         }
         RateLimiter::hit($kunci, 300);
 
-        $login = LoginNormalizer::normalize($d['login']);
+        $login = LoginNormalizer::normalize($d['email']);
         $user = User::where(filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'telepon', $login)->where('status', 'aktif')->first();
         if ($user) {
             $token = Str::random(64);
