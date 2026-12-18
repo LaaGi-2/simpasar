@@ -1,48 +1,97 @@
 {
-    "name": "simpasar/simpasar",
-    "type": "project",
-    "description": "SIMPASAR - Sistem Informasi Manajemen Pasar (retribusi, SKRD, SIPT, pembayaran).",
-    "license": "MIT",
-    "require": {
-        "php": "^8.2",
-        "dompdf/dompdf": "^3.0",
-        "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10",
-        "nwidart/laravel-modules": "^12.0",
-        "spatie/laravel-permission": "^6.0 || ^7.0"
+  "name": "simpasar/simpasar",
+  "type": "project",
+  "description": "SIMPASAR - Sistem Informasi Manajemen Pasar (retribusi, SKRD, SIPT, pembayaran).",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2",
+    "dompdf/dompdf": "^3.0",
+    "laravel/framework": "^12.0",
+    "laravel/tinker": "^2.10",
+    "nwidart/laravel-modules": "^12.0",
+    "spatie/laravel-permission": "^6.0 || ^7.0"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.23",
+    "mockery/mockery": "^1.6",
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Seeders\\": "database/seeders/",
+      "Modules\\AccountDeletion\\": "Modules/AccountDeletion/app/",
+      "Modules\\AccountDeletion\\Database\\Factories\\": "Modules/AccountDeletion/database/factories/",
+      "Modules\\AccountDeletion\\Database\\Seeders\\": "Modules/AccountDeletion/database/seeders/",
+      "Modules\\Administration\\": "Modules/Administration/app/",
+      "Modules\\Administration\\Database\\Factories\\": "Modules/Administration/database/factories/",
+      "Modules\\Administration\\Database\\Seeders\\": "Modules/Administration/database/seeders/",
+      "Modules\\Auth\\": "Modules/Auth/app/",
+      "Modules\\Auth\\Database\\Factories\\": "Modules/Auth/database/factories/",
+      "Modules\\Auth\\Database\\Seeders\\": "Modules/Auth/database/seeders/",
+      "Modules\\Billing\\": "Modules/Billing/app/",
+      "Modules\\Billing\\Database\\Factories\\": "Modules/Billing/database/factories/",
+      "Modules\\Billing\\Database\\Seeders\\": "Modules/Billing/database/seeders/",
+      "Modules\\Core\\": "Modules/Core/app/",
+      "Modules\\Core\\Database\\Factories\\": "Modules/Core/database/factories/",
+      "Modules\\Core\\Database\\Seeders\\": "Modules/Core/database/seeders/",
+      "Modules\\FacilityReports\\": "Modules/FacilityReports/app/",
+      "Modules\\FacilityReports\\Database\\Factories\\": "Modules/FacilityReports/database/factories/",
+      "Modules\\FacilityReports\\Database\\Seeders\\": "Modules/FacilityReports/database/seeders/",
+      "Modules\\Market\\": "Modules/Market/app/",
+      "Modules\\Market\\Database\\Factories\\": "Modules/Market/database/factories/",
+      "Modules\\Market\\Database\\Seeders\\": "Modules/Market/database/seeders/",
+      "Modules\\Merchant\\": "Modules/Merchant/app/",
+      "Modules\\Merchant\\Database\\Factories\\": "Modules/Merchant/database/factories/",
+      "Modules\\Merchant\\Database\\Seeders\\": "Modules/Merchant/database/seeders/",
+      "Modules\\Profile\\": "Modules/Profile/app/",
+      "Modules\\Profile\\Database\\Factories\\": "Modules/Profile/database/factories/",
+      "Modules\\Profile\\Database\\Seeders\\": "Modules/Profile/database/seeders/",
+      "Modules\\Rental\\": "Modules/Rental/app/",
+      "Modules\\Rental\\Database\\Factories\\": "Modules/Rental/database/factories/",
+      "Modules\\Rental\\Database\\Seeders\\": "Modules/Rental/database/seeders/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/",
+      "Modules\\AccountDeletion\\Tests\\": "Modules/AccountDeletion/tests/",
+      "Modules\\Administration\\Tests\\": "Modules/Administration/tests/",
+      "Modules\\Auth\\Tests\\": "Modules/Auth/tests/",
+      "Modules\\Billing\\Tests\\": "Modules/Billing/tests/",
+      "Modules\\Core\\Tests\\": "Modules/Core/tests/",
+      "Modules\\FacilityReports\\Tests\\": "Modules/FacilityReports/tests/",
+      "Modules\\Market\\Tests\\": "Modules/Market/tests/",
+      "Modules\\Merchant\\Tests\\": "Modules/Merchant/tests/",
+      "Modules\\Profile\\Tests\\": "Modules/Profile/tests/",
+      "Modules\\Rental\\Tests\\": "Modules/Rental/tests/"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "@php artisan package:discover --ansi"
+    ],
+    "test": "@php artisan test"
+  },
+  "config": {
+    "allow-plugins": {
+      "wikimedia/composer-merge-plugin": true
     },
-    "require-dev": {
-        "fakerphp/faker": "^1.23",
-        "mockery/mockery": "^1.6",
-        "phpunit/phpunit": "^11.5"
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.2.0"
     },
-    "autoload": {
-        "psr-4": { "App\\": "app/", "Database\\Seeders\\": "database/seeders/" }
-    },
-    "autoload-dev": { "psr-4": { "Tests\\": "tests/" } },
-    "scripts": {
-        "post-autoload-dump": [
-            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
-        ],
-        "test": "@php artisan test"
-    },
-    "config": {
-        "allow-plugins": {
-            "wikimedia/composer-merge-plugin": true
-        },
-        "optimize-autoloader": true,
-        "platform": { "php": "8.2.0" },
-        "preferred-install": "dist",
-        "sort-packages": true
-    },
-    "extra": {
-        "merge-plugin": {
-            "include": [
-                "Modules/*/composer.json"
-            ]
-        }
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "preferred-install": "dist",
+    "sort-packages": true
+  },
+  "extra": {
+    "merge-plugin": {
+      "include": [
+        "Modules/*/composer.json"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }
